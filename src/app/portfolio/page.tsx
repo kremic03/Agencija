@@ -46,7 +46,7 @@ export default function PortfolioPage() {
       <div className="container-page flex flex-col gap-10">
         <div className="flex max-w-180 flex-col gap-5">
           <h1 id="portfolio-naslov" className="text-page-title">
-            Portfolio
+            Portfolio: sajtovi, web shopovi i snimci dronom
           </h1>
           <p className="text-lead">
             <Link href={serviceHref("izrada-sajtova")} className={inlineLink}>

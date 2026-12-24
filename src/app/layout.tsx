@@ -26,7 +26,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.name, template: `%s | ${site.name}` },
+  title: { default: site.name, template: `%s | ${site.shortName}` },
   description: site.description,
   applicationName: site.name,
   // Stranice bez sopstvenih metapodataka (npr. 404) dobijaju banner odavde

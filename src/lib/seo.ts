@@ -25,7 +25,7 @@ export const shareImage = {
  * siteName i locale.
  */
 export function pageMetadata({ title, description, path, absoluteTitle, noindex }: PageSeo): Metadata {
-  const fullTitle = absoluteTitle ? title : `${title} | ${site.name}`;
+  const fullTitle = absoluteTitle ? title : `${title} | ${site.shortName}`;
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
