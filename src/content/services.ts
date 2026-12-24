@@ -3,6 +3,7 @@
  * Meni, početna, footer, forma, sitemap i stranice usluga čitaju odavde.
  */
 
+import { fromPrice } from "./pricing";
 import { belgradeVideo, droneVideo, liveSites, media, type Media, type VideoSource } from "./media";
 
 export type ServiceGroup = "digital" | "video";
@@ -19,8 +20,12 @@ export type Faq = { question: string; answer: string };
 export type Package = {
   name: string;
   audience: string;
+  /** Početna cena, npr. „od 150 €” (pricing.ts) */
+  price?: string;
   items: string[];
   highlighted?: boolean;
+  /** Paket koji ima svoju stranicu: dugme vodi na nju umesto na formu */
+  link?: { slug: string; label: string };
 };
 
 /** Primer rada sa pravom fotografijom ili videom */
@@ -139,22 +144,22 @@ const droneCta = {
 export const services: Service[] = [
   {
     slug: "izrada-sajtova",
-    name: "Izrada veb sajtova",
+    name: "Izrada sajtova",
     shortName: "Veb sajtovi",
     group: "digital",
     icon: "web",
-    summary: "Prezentacioni sajtovi i web shopovi",
+    summary: "Prezentacioni sajtovi za firme i preduzetnike",
     cardText:
-      "Prezentacioni sajtovi i web shopovi koji se brzo učitavaju, pripremljeni su za pretraživače i koje sami menjate.",
+      "Prezentacioni sajtovi za firme: brzo se učitavaju, pripremljeni su za Google i sami ih menjate.",
     seo: {
-      title: "Izrada sajtova za firme u Beogradu i Srbiji",
+      title: "Izrada sajtova u Beogradu i Srbiji za firme",
       description:
-        "Izrada sajta za firme iz Beograda i cele Srbije: brzo učitavanje, prilagođen telefonu, uređivanje bez programera i fiksna cena pre početka.",
+        "Izrada sajta za firme i preduzetnike iz Beograda i cele Srbije: brz, prilagođen telefonu, sami ga menjate. Cena od 150 €, fiksna pre početka.",
     },
     page: {
-      title: "Izrada veb sajtova koji se brzo učitavaju i koje sami menjate.",
+      title: "Izrada sajtova koji se brzo učitavaju i koje sami menjate.",
       intro:
-        "Prezentacioni sajtovi i web shopovi za mala i srednja preduzeća. Tekstove, slike i cene menjate sami, bez programera.",
+        "Prezentacioni sajtovi za mala i srednja preduzeća i preduzetnike iz Beograda i cele Srbije. Tekstove, slike i cene menjate sami, bez programera.",
       heroMedia: { kind: "browser", image: media.webShopHome, fit: "natural" },
       included: {
         title: "Sve što sajtu treba za početak rada.",
@@ -200,13 +205,15 @@ export const services: Service[] = [
           {
             name: "Prezentacioni sajt",
             audience: "Za firme kojima treba predstavljanje i upiti.",
+            price: fromPrice("izrada-sajtova"),
             items: ["Predstavljanje firme i usluga", "Kontakt forma", "Osnovna SEO podešavanja", "Obuka za uređivanje"],
           },
           {
             name: "Web shop",
             audience: "Za prodaju proizvoda preko interneta.",
-            highlighted: true,
+            price: fromPrice("izrada-web-shopa"),
             items: ["Katalog proizvoda i korpa", "Plaćanje karticom ili pouzećem", "Pregled porudžbina", "Obuka za vaš tim"],
+            link: { slug: "izrada-web-shopa", label: "Pogledajte izradu web shopa" },
           },
           {
             name: "Po meri",
@@ -221,7 +228,7 @@ export const services: Service[] = [
         {
           question: "Koliko košta izrada sajta?",
           answer:
-            "Na cenu najviše utiču broj stranica, posebne funkcije (npr. zakazivanje ili prodaja), broj jezika i to da li su tekstovi i slike već spremni. Posle besplatnih konsultacija dobijate pisanu ponudu sa fiksnom cenom, koja se ne menja tokom rada.",
+            `Izrada sajta kod nas počinje ${fromPrice("izrada-sajtova")}. Na cenu najviše utiču broj stranica, posebne funkcije (npr. zakazivanje ili prodaja), broj jezika i to da li su tekstovi i slike već spremni. Posle besplatnih konsultacija dobijate pisanu ponudu sa fiksnom cenom, koja se ne menja tokom rada.`,
         },
         {
           question: "Koliko traje izrada sajta?",
@@ -251,6 +258,21 @@ export const services: Service[] = [
           question: "Da li radite i redizajn postojećeg sajta?",
           answer: "Da. Preuzimamo postojeći sadržaj, a adrese stranica čuvamo ili preusmeravamo da posetioci i pretraživači ne izgube put.",
         },
+        {
+          question: "Da li pravite sajtove u WordPress-u?",
+          answer:
+            "Ne. Sajt programiramo od početka za vašu firmu, bez gotovih tema i dodataka koje morate redovno da ažurirate. Tekstove, slike i cene i dalje menjate sami, kroz pregledan panel.",
+        },
+        {
+          question: "Šta treba da ima sajt za moju delatnost?",
+          answer:
+            "Zavisi od toga zašto vas klijent traži. Restoranu su najvažniji meni, radno vreme i rezervacija, advokatu oblasti rada i kontakt, agenciji za nekretnine ponuda sa fotografijama i lokacijom. Pre izrade dogovaramo koje stranice vam zaista trebaju.",
+        },
+        {
+          question: "Da li radite sa firmama van Beograda?",
+          answer:
+            "Da. Nalazimo se u Beogradu, a radimo sa klijentima iz cele Srbije, pa i sa firmama iz Novog Sada, Niša ili Kragujevca možemo sve da dogovorimo online.",
+        },
       ],
       cta: defaultCta,
     },
@@ -271,7 +293,7 @@ export const services: Service[] = [
     page: {
       title: "Izrada mobilnih aplikacija koje vaši klijenti zaista koriste.",
       intro:
-        "Aplikacije za iOS i Android za rezervacije, loyalty programe ili interne procese — od ideje i dizajna do objave u App Store-u i Google Play-u.",
+        "Aplikacije za mobilne telefone, za iOS i Android: rezervacije, loyalty programi ili interni procesi. Vodimo ih od ideje i dizajna do objave u App Store-u i Google Play-u.",
       heroMedia: { kind: "phone", image: media.webShopLogin },
       included: {
         title: "Od ideje do objave u prodavnici.",
@@ -360,14 +382,14 @@ export const services: Service[] = [
     cardText:
       "Custom softver, dashboardi i SaaS. Zamenite Excel tabele alatom napravljenim baš za vaš posao.",
     seo: {
-      title: "Izrada veb aplikacija po meri",
+      title: "Izrada web aplikacija i softvera po meri",
       description:
-        "Izrada veb aplikacija po meri za firme iz Beograda i cele Srbije: interni alati, dashboardi i SaaS proizvodi koji zamenjuju Excel tabele i ručni rad.",
+        "Izrada web aplikacija i softvera po meri za firme iz Beograda i cele Srbije: interni alati, izveštaji i SaaS umesto Excel tabela i ručnog rada.",
     },
     page: {
-      title: "Veb aplikacije po meri, napravljene za vaš način rada.",
+      title: "Izrada web aplikacija po meri, za vaš način rada.",
       intro:
-        "Interni alati, dashboardi i SaaS proizvodi. Zamenite Excel tabele i ručni rad aplikacijom koja radi u pregledaču, na svakom uređaju.",
+        "Poslovni softver, interni alati i SaaS proizvodi za firme iz Beograda i cele Srbije. Zamenite Excel tabele i ručni rad aplikacijom koja radi u pregledaču, na svakom uređaju.",
       heroMedia: { kind: "browser", image: media.webShopLogin, fit: "cover" },
       included: {
         title: "Alat koji vaš tim koristi svaki dan.",
@@ -396,6 +418,7 @@ export const services: Service[] = [
           {
             name: "Interni alat",
             audience: "Za jedan proces koji danas radite ručno.",
+            price: fromPrice("veb-aplikacije"),
             items: ["Analiza procesa", "Korisničke uloge", "Izvoz podataka"],
           },
           {
@@ -417,7 +440,7 @@ export const services: Service[] = [
         {
           question: "Koliko košta izrada veb aplikacije?",
           answer:
-            "Na cenu najviše utiču broj procesa koje aplikacija pokriva, korisničke uloge, izveštaji i povezivanje sa drugim programima. Posle besplatnih konsultacija dobijate pisanu ponudu sa fiksnom cenom.",
+            `Izrada veb aplikacije kod nas počinje ${fromPrice("veb-aplikacije")}. Na cenu najviše utiču broj procesa koje aplikacija pokriva, korisničke uloge, izveštaji i povezivanje sa drugim programima. Posle besplatnih konsultacija dobijate pisanu ponudu sa fiksnom cenom.`,
         },
         {
           question: "Koliko traje izrada?",
@@ -447,18 +470,18 @@ export const services: Service[] = [
     shortName: "Snimanje dronom",
     group: "video",
     icon: "drone",
-    summary: "Nekretnine, emisije, priroda, događaji",
+    summary: "Nekretnine, svadbe, gradilišta, emisije, priroda",
     cardText:
-      "Nekretnine, događaji, emisije i priroda — sa pilotima licenciranim kod DCV.",
+      "Nekretnine, svadbe, gradilišta, emisije i priroda — sa pilotima licenciranim kod DCV.",
     seo: {
       title: "Snimanje dronom u Beogradu i širom Srbije",
       description:
-        "Snimanje dronom u Beogradu i širom Srbije, sa 15+ godina iskustva: nekretnine, eventi, turizam, emisije i produkcije. Video, fotografije i montaža.",
+        "Snimanje dronom u Beogradu i širom Srbije, sa 15+ godina iskustva: nekretnine, svadbe, gradilišta, emisije i turizam. Video, fotografije i montaža.",
     },
     page: {
       title: "Snimanje dronom koje prodaje prostor, mesto i doživljaj.",
       intro:
-        "Za agente za nekretnine, produkcije, hotele i organizatore događaja. Piloti licencirani kod DCV i gotov materijal spreman za objavu.",
+        "Za agente za nekretnine, investitore, mladence, produkcije, hotele i organizatore događaja. Piloti licencirani kod DCV i gotov materijal spreman za objavu.",
       heroMedia: { kind: "video" },
       heroOverlay: { left: "REC 00:00:14", right: "ALT 85 M" },
       included: {
@@ -469,6 +492,14 @@ export const services: Service[] = [
           droneIncluded.edit,
           droneIncluded.social,
           droneIncluded.delivery,
+        ],
+      },
+      about: {
+        title: "Od čega zavisi cena snimanja dronom.",
+        paragraphs: [
+          "Najviše utiču lokacija i obim. Jedna zgrada u Beogradu i tura po više mesta u Srbiji nisu isti posao, pa cenu računamo prema broju lokacija, putu i trajanju snimanja.",
+          "Drugi deo je ono što dobijate na kraju: samo obrađene fotografije ili i montiran video sa muzikom i verzijama za društvene mreže. Recite nam gde ćete materijal objaviti, da ne plaćate ono što vam ne treba.",
+          "Treći deo su pravila leta. Za svaku lokaciju unapred proveravamo zonu, a cenu dobijate u pisanoj ponudi pre nego što se odlučite.",
         ],
       },
       childrenTitle: "Šta snimamo.",
@@ -525,6 +556,15 @@ export const services: Service[] = [
           question: "Koliko dugo traje snimanje?",
           answer: "Zavisi od lokacije i obima. Plan kadrova dogovaramo unapred.",
         },
+        {
+          question: "Da li je potrebna dozvola za snimanje dronom?",
+          answer:
+            "Naš pilot ima dozvolu Direktorata civilnog vazduhoplovstva za upravljanje dronom. Da li je potrebno i odobrenje za sam let zavisi od lokacije, visine i vrste leta: za pojedine zone izdaje ga Direktorat, a za snimanje iz vazduha može biti potrebno i odobrenje Ministarstva odbrane. Pre dogovora o terminu proveravamo šta važi za vašu lokaciju i javljamo vam.",
+        },
+        {
+          question: "Snimate li i van Beograda?",
+          answer: "Da, dolazimo na lokacije širom Srbije. Sve troškove vidite unapred, u pisanoj ponudi.",
+        },
         droneFaq.format,
       ],
       cta: droneCta,
@@ -553,12 +593,12 @@ export const specialties: Service[] = [
     seo: {
       title: "Izrada web shopa i internet prodavnice",
       description:
-        "Izrada web shopa za firme iz Beograda i cele Srbije: katalog, korpa, plaćanje karticom ili pouzećem i pregled porudžbina, uz fiksnu cenu pre početka.",
+        "Izrada web shopa za firme iz Beograda i cele Srbije: katalog, korpa, plaćanje karticom ili pouzećem. Cena od 600 €, fiksna pre početka.",
     },
     page: {
       title: "Izrada web shopa u kome se lako kupuje i koji sami vodite.",
       intro:
-        "Internet prodavnice za mala i srednja preduzeća. Kupac brzo nalazi proizvod i poručuje sa telefona, a vi proizvode, slike i cene menjate bez programera.",
+        "Internet prodavnice za mala i srednja preduzeća iz Beograda i cele Srbije. Kupac brzo nalazi proizvod i poručuje sa telefona, a vi proizvode, slike i cene menjate bez programera.",
       heroMedia: { kind: "browser", image: media.webShopHome, fit: "natural" },
       included: {
         title: "Sve što treba od proizvoda do porudžbine.",
@@ -603,6 +643,7 @@ export const specialties: Service[] = [
           {
             name: "Web shop",
             audience: "Za prodaju proizvoda preko interneta.",
+            price: fromPrice("izrada-web-shopa"),
             highlighted: true,
             items: ["Katalog proizvoda i korpa", "Plaćanje karticom ili pouzećem", "Pregled porudžbina", "Obuka za vaš tim"],
           },
@@ -619,7 +660,7 @@ export const specialties: Service[] = [
         {
           question: "Koliko košta izrada web shopa?",
           answer:
-            "Na cenu najviše utiču broj i vrsta proizvoda (npr. veličine i boje), način plaćanja i dostave i povezivanje sa programima koje već koristite. Posle besplatnih konsultacija dobijate pisanu ponudu sa fiksnom cenom, koja se ne menja tokom rada.",
+            `Izrada web shopa kod nas počinje ${fromPrice("izrada-web-shopa")}. Na cenu najviše utiču broj i vrsta proizvoda (npr. veličine i boje), način plaćanja i dostave i povezivanje sa programima koje već koristite. Posle besplatnih konsultacija dobijate pisanu ponudu sa fiksnom cenom, koja se ne menja tokom rada.`,
         },
         {
           question: "Koliko traje izrada web shopa?",
@@ -644,6 +685,11 @@ export const specialties: Service[] = [
           question: "Može li shop da se poveže sa programom koji već koristim?",
           answer:
             "Zavisi od toga da li taj program podržava povezivanje. To proveravamo pre ponude, da unapred znate šta je moguće i koliko košta.",
+        },
+        {
+          question: "Šta je bolje: Shopify ili web shop po meri?",
+          answer:
+            "Gotova platforma je dobra za brz početak i jednostavnu ponudu, ali plaćate pretplatu i prilagođavate se njenim pravilima. Online prodavnica po meri ima smisla kada imate posebne cene, varijante ili povezivanje sa svojim programima. Ako vam je gotova platforma dovoljna, reći ćemo vam.",
         },
       ],
       cta: {
@@ -960,6 +1006,205 @@ export const specialties: Service[] = [
         title: "Pošaljite lokaciju — javljamo se sa planom snimanja i cenom.",
         text: "Odgovor stiže u roku od 24 sata.",
       },
+    },
+  },
+  {
+    slug: "snimanje-svadbi-dronom",
+    parent: "snimanje-dronom",
+    name: "Snimanje svadbi dronom",
+    shortName: "Svadbe i proslave",
+    group: "video",
+    icon: "drone",
+    summary: "Svadbe, rođendani i proslave",
+    cardText: "Kadrovi mladenaca, gostiju i mesta slavlja iz vazduha, uz montiran video i fotografije.",
+    seo: {
+      title: "Snimanje svadbi dronom u Beogradu i Srbiji",
+      description:
+        "Snimanje svadbi i proslava dronom u Beogradu i širom Srbije: mladenci, gosti i mesto slavlja iz vazduha. Montiran video, fotografije i verzije za mreže.",
+    },
+    page: {
+      title: "Snimanje svadbi dronom, za kadrove koje gosti ne mogu da snime.",
+      intro:
+        "Za mladence, porodice i organizatore proslava u Beogradu i širom Srbije. Iz vazduha se vide mesto, svi gosti na okupu i mladenci u sredini.",
+      heroMedia: { kind: "photo", image: media.droneHorizon },
+      included: {
+        title: "Dan koji ostaje i iz vazduha.",
+        items: [
+          { title: "Plan kadrova", description: "Pre svadbe dogovaramo koje trenutke snimamo i kada dron poleće." },
+          { title: "Mladenci i gosti", description: "Kadrovi mladenaca, zajednički snimak gostiju i mesto slavlja." },
+          { title: "Video i fotografije", description: "Snimci i fotografije iz vazduha, obrađeni i spremni za objavu." },
+          droneIncluded.edit,
+          droneIncluded.social,
+          droneIncluded.pilot,
+        ],
+      },
+      about: {
+        title: "Kako dron uklapamo u dan svadbe.",
+        paragraphs: [
+          "Dron ne mora da leti ceo dan. Najbolji kadrovi nastaju u nekoliko kratkih letova: dolazak, okupljanje ispred sale ili restorana, zajednički snimak gostiju i mladenci pred zalazak sunca.",
+          "Dron se čuje, pa tokom same ceremonije ne letimo iznad vas. Trenutke za let biramo unapred, zajedno sa vama i fotografom ili snimateljem koji radi sa zemlje.",
+          "Isto važi i za rođendane, krštenja i druge proslave na otvorenom. Recite nam mesto i satnicu, a mi predlažemo kada je najbolje snimati.",
+        ],
+      },
+      examplesTitle: "Naši snimci iz vazduha.",
+      examples: [
+        {
+          title: "Kameno utvrđenje",
+          tag: "Naš snimak · Video",
+          image: media.droneOverview,
+          video: { sources: droneVideo.sources, duration: "0:15" },
+        },
+        { title: "Kula Beograd i obala Save", tag: "Naš snimak · Foto", image: media.belgradeTower },
+      ],
+      packages: {
+        title: "Paket prema proslavi.",
+        note: "Tačnu cenu dobijate u pisanoj ponudi.",
+        items: [
+          {
+            name: "Kadrovi",
+            audience: "Kada već imate snimatelja i treba vam samo pogled iz vazduha.",
+            items: ["Dogovor sa vašim snimateljem", "Snimanje na lokaciji", "Snimci preko linka za preuzimanje"],
+          },
+          {
+            name: "Video",
+            audience: "Za gotov video iz vazduha koji možete odmah da podelite.",
+            items: ["Snimanje na lokaciji", "Montiran video sa muzikom", "Verzija 9:16 za Instagram i TikTok", "Obrađene fotografije"],
+          },
+        ],
+      },
+      process: {
+        title: "Od datuma do gotovog videa.",
+        steps: [
+          { title: "Datum i mesto", description: "Pošaljite datum, mesto i satnicu, a mi proveravamo termin i zonu leta." },
+          { title: "Plan kadrova", description: "Dogovaramo trenutke za snimanje sa vama i vašim fotografom." },
+          { title: "Snimanje", description: "Letimo u dogovorenim trenucima, na bezbednoj udaljenosti od gostiju." },
+          { title: "Montaža i isporuka", description: "Montiramo, radimo color grading i šaljemo link za preuzimanje." },
+        ],
+      },
+      faqTitle: "Pitanja o snimanju svadbi.",
+      faq: [
+        {
+          question: "Koliko košta snimanje svadbe dronom?",
+          answer:
+            "Na cenu najviše utiču mesto, trajanje i to da li vam trebaju samo kadrovi ili i montiran video. Pošaljite datum i lokaciju, a pisanu ponudu dobijate u roku od 24 sata.",
+        },
+        {
+          question: "Šta ako na dan svadbe pada kiša?",
+          answer:
+            "Po kiši i jakom vetru dron ne leti, jer nije bezbedno. Prognozu pratimo unapred i dogovaramo drugi trenutak tokom dana kada vreme dozvoli snimanje.",
+        },
+        {
+          question: "Možete li da radite sa našim fotografom?",
+          answer: "Da. Pre svadbe se dogovorimo sa njim ko šta snima i kada dron poleće, da ne smetamo jedni drugima.",
+        },
+        {
+          question: "Da li dron može da leti u sali?",
+          answer: "Dronom snimamo na otvorenom. Kadrovi u sali su posao za snimatelja sa zemlje.",
+        },
+        {
+          question: "Snimate li svadbe van Beograda?",
+          answer: "Da, dolazimo na lokacije širom Srbije. Sve troškove vidite unapred, u pisanoj ponudi.",
+        },
+      ],
+      cta: { title: "Pošaljite datum i mesto — javljamo se sa slobodnim terminom i cenom.", text: "Odgovor stiže u roku od 24 sata." },
+    },
+  },
+  {
+    slug: "snimanje-gradilista-dronom",
+    parent: "snimanje-dronom",
+    name: "Snimanje gradilišta dronom",
+    shortName: "Gradilišta",
+    group: "video",
+    icon: "drone",
+    summary: "Praćenje radova iz vazduha",
+    cardText: "Snimci gradilišta iz vazduha, jednom ili redovno, da investitor i kupci vide kako radovi napreduju.",
+    seo: {
+      title: "Snimanje gradilišta dronom u Beogradu",
+      description:
+        "Snimanje gradilišta dronom u Beogradu i Srbiji: praćenje radova po fazama, video i fotografije iz vazduha za investitore, izvođače i prodaju stanova.",
+    },
+    page: {
+      title: "Snimanje gradilišta dronom, od iskopa do krova.",
+      intro:
+        "Za investitore, izvođače i agencije koje prodaju stanove u izgradnji. Na jednom snimku se vidi celo gradilište i dokle su radovi stigli.",
+      heroMedia: { kind: "photo", image: media.belgradeSava },
+      included: {
+        title: "Napredak radova, vidljiv svima.",
+        items: [
+          { title: "Snimanje po fazama", description: "Dolazimo jednom ili redovno, prema planu radova." },
+          { title: "Isti uglovi", description: "Kadrove ponavljamo iz istih položaja, da se faze lako porede." },
+          { title: "Video i fotografije", description: "Snimci i fotografije iz vazduha, obrađeni i spremni za objavu." },
+          droneIncluded.edit,
+          droneIncluded.pilot,
+          droneIncluded.delivery,
+        ],
+      },
+      about: {
+        title: "Kome snimak gradilišta štedi vreme.",
+        paragraphs: [
+          "Investitor koji nije u Beogradu vidi stanje na terenu bez dolaska. Izvođač ima pregled celog gradilišta: raspored materijala, pristupne puteve i okolinu, a ne samo delove koji se vide sa zemlje.",
+          "Kupci stanova u izgradnji žele da znaju da zgrada stvarno raste. Kratak video ili fotografija svake faze je jasan odgovor, na sajtu projekta i na društvenim mrežama.",
+          "Kada snimamo redovno, na kraju dobijate i materijal za video cele izgradnje, od prvog dana do završenog objekta.",
+        ],
+      },
+      examplesTitle: "Objekti iz vazduha.",
+      examples: [
+        {
+          title: "Beograd na vodi i Kula Beograd",
+          tag: "Naš snimak · Video",
+          image: media.belgradeSava,
+          video: { sources: belgradeVideo.sources, duration: "0:15" },
+        },
+        { title: "Mostovi na Savi i Beogradski sajam", tag: "Naš snimak · Foto", image: media.belgradeBridges },
+      ],
+      packages: {
+        title: "Jednom ili tokom cele izgradnje.",
+        note: "Tačnu cenu dobijate u pisanoj ponudi.",
+        items: [
+          {
+            name: "Jedan dolazak",
+            audience: "Za trenutno stanje radova ili završen objekat.",
+            items: ["Snimanje na lokaciji", "Obrađene fotografije", "Montiran video", "Isporuka preko linka"],
+          },
+          {
+            name: "Praćenje radova",
+            audience: "Za investitore i izvođače, po fazama izgradnje.",
+            items: ["Dolasci prema planu radova", "Kadrovi iz istih uglova", "Fotografije i video svake faze", "Video cele izgradnje na kraju"],
+          },
+        ],
+      },
+      process: {
+        title: "Od adrese do snimka svake faze.",
+        steps: [
+          { title: "Dogovor", description: "Recite nam adresu, fazu radova i koliko često vam treba snimak." },
+          { title: "Provera lokacije", description: "Proveravamo zonu leta i dogovaramo pristup sa rukovodiocem gradilišta." },
+          { title: "Snimanje", description: "Snimamo u dogovoreno vreme, tako da ne ometamo radove i dizalice." },
+          { title: "Isporuka", description: "Obrađen materijal šaljemo preko linka za preuzimanje." },
+        ],
+      },
+      faqTitle: "Pitanja o snimanju gradilišta.",
+      faq: [
+        {
+          question: "Koliko košta snimanje gradilišta dronom?",
+          answer:
+            "Na cenu najviše utiču lokacija, veličina gradilišta, broj dolazaka i to da li vam treba montiran video. Pisanu ponudu dobijate u roku od 24 sata.",
+        },
+        {
+          question: "Koliko često treba snimati gradilište?",
+          answer: "Zavisi od namene. Za prodaju stanova je obično dovoljna svaka veća faza, a za praćenje radova dogovaramo redovan termin.",
+        },
+        {
+          question: "Da li radovi moraju da stanu dok snimate?",
+          answer: "Ne moraju. Vreme leta dogovaramo sa rukovodiocem gradilišta, posebno ako rade dizalice.",
+        },
+        {
+          question: "Da li radite 3D mapiranje i merenja?",
+          answer: "Ne. Radimo video i fotografije iz vazduha. Za merenja i geodetske snimke potrebna je geodetska firma.",
+        },
+        droneFaq.weather,
+        droneFaq.format,
+      ],
+      cta: { title: "Pošaljite adresu gradilišta — javljamo se sa planom snimanja i cenom.", text: "Odgovor stiže u roku od 24 sata." },
     },
   },
 ];

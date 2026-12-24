@@ -1,3 +1,4 @@
+import { startingPrices } from "@/content/pricing";
 import { site } from "@/content/site";
 import type { Service } from "@/content/services";
 
@@ -13,6 +14,7 @@ export function organizationSchema() {
     "@type": "Organization",
     "@id": organizationId,
     name: site.name,
+    alternateName: site.shortName,
     url: absoluteUrl("/"),
     // Google traži rastersku sliku od bar 112×112 px
     logo: absoluteUrl("/android-chrome-512.png"),
@@ -30,7 +32,7 @@ export function organizationSchema() {
         ...(site.address.city && { addressLocality: site.address.city }),
       },
     }),
-    ...(site.social.length > 0 && { sameAs: site.social.map((s) => s.href) }),
+    sameAs: [site.googleProfile, ...site.social.map((s) => s.href)],
   };
 }
 
@@ -55,6 +57,12 @@ export function serviceSchema(service: Service, path: string) {
     url: absoluteUrl(path),
     areaServed: serbia,
     provider: { "@id": organizationId },
+    ...(service.slug in startingPrices && {
+      offers: {
+        "@type": "Offer",
+        priceSpecification: { "@type": "PriceSpecification", minPrice: startingPrices[service.slug], priceCurrency: "EUR" },
+      },
+    }),
   };
 }
 

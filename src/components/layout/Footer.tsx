@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
+import { priceHref } from "@/content/pricing";
 import { mainNav, site } from "@/content/site";
 import { serviceHref, services, specialties } from "@/content/services";
 import { ConsentSettingsButton } from "@/components/consent/ConsentSettingsButton";
@@ -80,6 +81,11 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href={priceHref} className={linkClass}>
+                  Cena izrade sajta
+                </Link>
+              </li>
             </ul>
           </nav>
 

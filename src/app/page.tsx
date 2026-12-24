@@ -14,7 +14,7 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 
 export const metadata = pageMetadata({
-  title: `Izrada sajtova i snimanje dronom u Beogradu | ${site.shortName}`,
+  title: `${site.name} Beograd: sajtovi, aplikacije i dron`,
   description:
     "Agencija iz Beograda: izrada veb sajtova, mobilnih i veb aplikacija i snimanje dronom za firme širom Srbije. Fiksna cena koju znate pre početka.",
   path: "/",

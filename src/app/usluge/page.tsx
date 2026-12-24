@@ -9,7 +9,7 @@ import { ArrowRightIcon } from "@/components/ui/icons";
 export const metadata = pageMetadata({
   title: "Usluge: sajtovi, aplikacije i snimanje dronom",
   description:
-    "Izrada veb sajtova i web shopova, mobilne i veb aplikacije po meri i snimanje dronom za mala i srednja preduzeća širom Srbije, uz fiksnu cenu.",
+    "Izrada sajtova i web shopova, mobilne i veb aplikacije po meri i snimanje dronom za mala i srednja preduzeća širom Srbije, uz fiksnu cenu.",
   path: "/usluge",
 });
 

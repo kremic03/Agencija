@@ -3,6 +3,23 @@
 Šta je promenjeno na sajtu, kada i zašto. Najnovije je na vrhu.
 Tačne izmene u kodu: [istorija na GitHub-u](https://github.com/kremic03/Agencija/commits/main).
 
+## 24. decembar 2026: SEO, drugi krug (ključne reči)
+
+Osnova: upiti iz Search Console-a, Google predlozi pretrage i prva strana rezultata za Srbiju.
+
+| Stranica | Glavna pretraga | Promena |
+|---|---|---|
+| Početna | WebDron (brend) | Naslov više ne gađa „izrada sajtova Beograd”, da se ne takmiči sa stranicom usluge |
+| Izrada sajtova | izrada sajtova Beograd | Naslov, H1 i uvod; web shop je premešten na svoju stranicu; pitanja o WordPress-u, delatnostima i radu van Beograda |
+| Izrada web shopa | izrada web shopa | Pitanje „Shopify ili web shop po meri” |
+| Veb aplikacije | izrada web aplikacija | „Web” u naslovu i H1, jer ljudi tako pišu u pretrazi |
+| Snimanje dronom | snimanje dronom | Tekst o ceni, pitanja o dozvoli i radu van Beograda |
+
+- **Nova stranica [Cena izrade sajta](https://webdron.live/cena-izrade-sajta)** i početne cene na uslugama: sajt od 150 €, web shop i veb aplikacija od 600 €. Cene se menjaju na jednom mestu: `src/content/pricing.ts`.
+- **Nove stranice:** [Snimanje svadbi dronom](https://webdron.live/usluge/snimanje-svadbi-dronom) i [Snimanje gradilišta dronom](https://webdron.live/usluge/snimanje-gradilista-dronom).
+- **O nama** jasno kaže ko je WebDron, gde je i šta radi. To čitaju i Google i ChatGPT.
+- **Strukturirani podaci** povezuju sajt sa Google profilom preduzeća.
+
 ## 24. decembar 2026: SEO, prvi krug
 
 ### Novo

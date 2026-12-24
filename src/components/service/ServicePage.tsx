@@ -3,6 +3,7 @@ import Link from "next/link";
 import { droneVideo } from "@/content/media";
 import { getService, serviceHref, services, specialtiesOf, type Service } from "@/content/services";
 import { projects } from "@/content/portfolio";
+import { priceHref, startingPrices } from "@/content/pricing";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, serviceSchema } from "@/lib/structured-data";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -319,7 +320,17 @@ export function ServicePage({ slug }: { slug: string }) {
           <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-4">
             <SectionHeading id="paketi-naslov" title={page.packages.title} className="max-w-160" />
             {page.packages.note && (
-              <p className="flex-[0_1_340px] text-[14.5px] leading-[1.55] text-subtle">{page.packages.note}</p>
+              <p className="flex-[0_1_340px] text-[14.5px] leading-[1.55] text-subtle">
+                {page.packages.note}
+                {slug in startingPrices && (
+                  <>
+                    {" "}
+                    <Link href={priceHref} className="text-fg underline underline-offset-3 hover:text-accent-text">
+                      Od čega zavisi cena
+                    </Link>
+                  </>
+                )}
+              </p>
             )}
           </div>
           <ul className="flex flex-wrap items-stretch gap-4">
@@ -339,6 +350,9 @@ export function ServicePage({ slug }: { slug: string }) {
                   )}
                 </div>
                 <p className="min-h-[46px] text-[15px] leading-normal text-muted">{pkg.audience}</p>
+                {page.packages.items.some((p) => p.price) && (
+                  <p className="pb-2 text-[26px] leading-none font-semibold tracking-[-0.03em]">{pkg.price ?? "Po ponudi"}</p>
+                )}
                 <ul className="flex flex-1 flex-col gap-3 border-t border-line pt-5">
                   {pkg.items.map((item) => (
                     <li key={item} className="flex gap-2.5 text-[15px] leading-[1.45]">
@@ -348,13 +362,13 @@ export function ServicePage({ slug }: { slug: string }) {
                   ))}
                 </ul>
                 <ButtonLink
-                  href="/kontakt"
+                  href={pkg.link ? serviceHref(pkg.link.slug) : "/kontakt"}
                   variant={pkg.highlighted ? "primary" : "secondary"}
                   size="md"
                   className="mt-2"
-                  aria-label={`Izaberi paket ${pkg.name}`}
+                  aria-label={pkg.link ? undefined : `Izaberi paket ${pkg.name}`}
                 >
-                  Izaberi paket
+                  {pkg.link?.label ?? "Izaberi paket"}
                 </ButtonLink>
               </li>
             ))}

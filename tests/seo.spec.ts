@@ -11,6 +11,9 @@ const pages = [
   "/usluge/snimanje-nekretnina-dronom",
   "/usluge/snimanje-dronom-za-tv-emisije",
   "/usluge/snimanje-prirode-dronom",
+  "/usluge/snimanje-svadbi-dronom",
+  "/usluge/snimanje-gradilista-dronom",
+  "/cena-izrade-sajta",
   "/portfolio",
   "/portfolio/beograd-video",
   "/portfolio/web-shop-pocetna",
@@ -42,18 +45,20 @@ for (const path of pages) {
 }
 
 const serviceHeadings: [string, string][] = [
-  ["/usluge/izrada-sajtova", "Izrada veb sajtova"],
+  ["/usluge/izrada-sajtova", "Izrada sajtova"],
   ["/usluge/izrada-web-shopa", "Izrada web shopa"],
   ["/usluge/mobilne-aplikacije", "Izrada mobilnih aplikacija"],
-  ["/usluge/veb-aplikacije", "Veb aplikacije po meri"],
+  ["/usluge/veb-aplikacije", "Izrada web aplikacija"],
   ["/usluge/snimanje-dronom", "Snimanje dronom"],
   ["/usluge/snimanje-nekretnina-dronom", "Snimanje nekretnina dronom"],
   ["/usluge/snimanje-dronom-za-tv-emisije", "Snimanje dronom za TV emisije"],
   ["/usluge/snimanje-prirode-dronom", "Snimanje prirode dronom"],
+  ["/usluge/snimanje-svadbi-dronom", "Snimanje svadbi dronom"],
+  ["/usluge/snimanje-gradilista-dronom", "Snimanje gradilišta dronom"],
 ];
 
 test("snimanje dronom vodi na podstranice, a one nazad na njega", async ({ request }) => {
-  const specialties = ["snimanje-nekretnina-dronom", "snimanje-dronom-za-tv-emisije", "snimanje-prirode-dronom"];
+  const specialties = ["snimanje-nekretnina-dronom", "snimanje-dronom-za-tv-emisije", "snimanje-prirode-dronom", "snimanje-svadbi-dronom", "snimanje-gradilista-dronom"];
   const hub = await (await request.get("/usluge/snimanje-dronom")).text();
   for (const slug of specialties) expect(hub, slug).toContain(`href="/usluge/${slug}"`);
   for (const slug of specialties) {
@@ -72,7 +77,30 @@ test("snimanje dronom vodi na podstranice, a one nazad na njega", async ({ reque
 test("izrada sajtova i web shop su povezani, a web shop ima svoju putanju", async ({ request }) => {
   expect(await (await request.get("/usluge/izrada-sajtova")).text()).toContain('href="/usluge/izrada-web-shopa"');
   const crumbs = jsonLd(await (await request.get("/usluge/izrada-web-shopa")).text()).find((s) => s["@type"] === "BreadcrumbList");
-  expect(crumbs.itemListElement.map((i: { name: string }) => i.name)).toEqual(["Početna", "Usluge", "Izrada veb sajtova", "Izrada web shopa"]);
+  expect(crumbs.itemListElement.map((i: { name: string }) => i.name)).toEqual(["Početna", "Usluge", "Izrada sajtova", "Izrada web shopa"]);
+});
+
+test("početne cene su iste na stranici cena, uslugama i u strukturiranim podacima", async ({ request }) => {
+  const priceList = await (await request.get("/cena-izrade-sajta")).text();
+  for (const [slug, price] of [["izrada-sajtova", 150], ["izrada-web-shopa", 600], ["veb-aplikacije", 600]] as const) {
+    expect(priceList).toContain(`href="/usluge/${slug}"`);
+    expect(priceList).toContain(`od ${price}\u00a0€`);
+    const html = await (await request.get(`/usluge/${slug}`)).text();
+    expect(html, slug).toContain(`od ${price}\u00a0€`);
+    expect(html, slug).toContain('href="/cena-izrade-sajta"');
+    const service = jsonLd(html).find((s) => s["@type"] === "Service");
+    expect(service.offers.priceSpecification).toMatchObject({ minPrice: price, priceCurrency: "EUR" });
+  }
+});
+
+test("paket Web shop na stranici za sajtove vodi na stranicu za web shop", async ({ request }) => {
+  const html = await (await request.get("/usluge/izrada-sajtova")).text();
+  expect(html).toMatch(/href="\/usluge\/izrada-web-shopa"[^>]*>Pogledajte izradu web shopa/);
+});
+
+// ChatGPT pretraga čita sajt preko OAI-SearchBot-a; pravila moraju ostati otvorena kada je sajt indeksiran
+test("robots.txt nema posebne zabrane za AI pretragu", async ({ request }) => {
+  expect(await (await request.get("/robots.txt")).text()).not.toMatch(/OAI-SearchBot|ChatGPT-User|GPTBot/);
 });
 
 test("footer i /usluge vode na sve stranice usluga iz sitemapa", async ({ request }) => {

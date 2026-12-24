@@ -9,7 +9,7 @@ import { ArrowRightIcon } from "@/components/ui/icons";
 
 export const metadata = pageMetadata({
   title: "O nama: agencija iz Beograda",
-  description: `Ko stoji iza agencije ${site.name}: tim iz Beograda koji pravi sajtove, aplikacije i video iz vazduha za mala i srednja preduzeća širom Srbije.`,
+  description: `${site.shortName} je tim iz Beograda koji pravi sajtove, web shopove i aplikacije i snima dronom za mala i srednja preduzeća širom Srbije.`,
   path: "/o-nama",
 });
 
@@ -90,7 +90,8 @@ export default function AboutPage() {
               Sajt, aplikacija i snimak iz vazduha od jednog tima.
             </h2>
             <p className="text-base leading-[1.6] text-pretty text-muted">
-              Nalazimo se u Beogradu i radimo sa firmama iz cele Srbije. Sastanci su uživo ili online, a za snimanje
+              {site.name} je iz Beograda i radi sa malim i srednjim preduzećima iz cele Srbije. Pravimo sajtove, web
+              shopove, mobilne i veb aplikacije i snimamo dronom. Sastanci su uživo ili online, a za snimanje
               dolazimo na lokaciju. Umesto da sajt, aplikaciju i video tražite na tri mesta, sve radi jedan tim.
             </p>
           </div>

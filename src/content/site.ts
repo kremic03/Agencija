@@ -28,7 +28,7 @@ export const site = {
 
   locale: "sr_RS",
   description:
-    "Agencija iz Beograda: izrada veb sajtova, mobilnih i veb aplikacija i snimanje dronom za mala i srednja preduzeća.",
+    "Agencija iz Beograda: izrada sajtova i web shopova, mobilnih i veb aplikacija i snimanje dronom za mala i srednja preduzeća.",
   tagline: "Digitalna agencija iz Beograda za sajtove, aplikacije i video iz vazduha. Radimo sa firmama širom Srbije.",
 
   email: "nikolakremic15@gmail.com",
@@ -36,6 +36,9 @@ export const site = {
   // Ulica i radno vreme nisu uneti (prazno = ne prikazuje se)
   address: { street: "", city: "Beograd" },
   hours: "",
+
+  // Google profil preduzeća; samo u strukturiranim podacima (sameAs), da pretraživači povežu sajt i profil
+  googleProfile: "https://www.google.com/maps?cid=6792188241071691154",
 
   // Ikonice u footeru (Footer.tsx) i sameAs u strukturiranim podacima
   social: [{ label: "Instagram", href: "https://www.instagram.com/izradisajt/", icon: "instagram" }] as {

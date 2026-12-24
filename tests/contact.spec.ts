@@ -71,7 +71,7 @@ test("upit stiže jednom, uz zahvalnicu i fokus na njoj", async ({ page, request
   expect(mails).toHaveLength(1);
   expect(mails[0].to).toBe("primalac@test.local");
   expect(mails[0].reply_to).toBe("klijent@test.local");
-  expect(mails[0].text).toContain("Usluge: Izrada veb sajtova");
+  expect(mails[0].text).toContain("Usluge: Izrada sajtova");
   expect(mails[0].text).toContain("Telefon: 060 111 222");
   // Pregledač šalje novi red u polju za tekst kao \r\n
   expect(mails[0].text).toMatch(/Treba nam sajt za ordinaciju\.\r?\ndrugi red/);

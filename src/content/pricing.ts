@@ -1,0 +1,15 @@
+/*
+ * Početne cene u evrima — jedino mesto za cene na sajtu.
+ * Usluga bez cene (mobilne aplikacije, snimanje dronom) se ovde ne navodi i na sajtu ide bez cene.
+ */
+
+export const startingPrices: Record<string, number> = {
+  "izrada-sajtova": 150,
+  "izrada-web-shopa": 600,
+  "veb-aplikacije": 600,
+};
+
+export const priceHref = "/cena-izrade-sajta";
+
+/** „od 150 €”; razmak ispred evra ne sme da se prelomi */
+export const fromPrice = (slug: string) => `od ${startingPrices[slug]}\u00a0€`;
