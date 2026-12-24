@@ -21,7 +21,7 @@ Tačne izmene u kodu: [istorija na GitHub-u](https://github.com/kremic03/Agencij
 - **Nastavak naslova** je „| WebDron” umesto „| WebDron agencija”, da naslov ne bude odsečen u rezultatima pretrage.
 - **Glavni naslov (H1)** na stranicama Usluge i Portfolio sada kaže šta je na stranici, umesto jedne reči.
 - **Linkovi:** sve stranice usluga su u footeru i na stranici Usluge. Ranije su podstranice za snimanje dronom imale link sa samo tri stranice.
-- **Slika za deljenje** na društvenim mrežama više ne prikazuje adresu webdron.rs, koja ne radi.
+- **Slika za deljenje** na društvenim mrežama prikazuje usluge i adresu webdron.live, umesto adrese koja ne postoji.
 
 ### Provere
 

@@ -1,7 +1,9 @@
-# Handoff: WebDron agencija — vizuelni identitet (webdron.rs)
+# Handoff: WebDron agencija — vizuelni identitet (webdron.live)
+
+> **Domen sajta je webdron.live.** Baneri u folderu `banner/` još nose stari natpis WEBDRON.RS i ne treba ih koristiti. Važeća slika za deljenje je `public/og-1200x630.png`.
 
 ## Overview
-Minimalni vizuelni identitet za agenciju koja radi sajtove i snimke dronom. Paket sadrži finalni logo (sve varijante), favicon set i bannere, plus specifikaciju. Zadatak za developera: ugraditi ove asset-e u sajt webdron.rs (favicon/meta tagovi, header logo, OG slika, hero cover) i animirati REC tačku.
+Minimalni vizuelni identitet za agenciju koja radi sajtove i snimke dronom. Paket sadrži finalni logo (sve varijante), favicon set i bannere, plus specifikaciju. Zadatak za developera: ugraditi ove asset-e u sajt webdron.live (favicon/meta tagovi, header logo, OG slika, hero cover) i animirati REC tačku.
 
 ## About the Design Files
 `WebDron Tabla.dc.html` je **prezentaciona tabla napravljena u HTML-u** — referenca, ne produkcioni kod. SVG/PNG fajlovi u `logo/`, `favicon/`, `banner/` SU finalni produkcioni asset-i i koriste se direktno. Sav tekst u SVG-ovima je pretvoren u krive (ne zavise od fonta).
@@ -34,7 +36,7 @@ High-fidelity. Boje, proporcije i fajlovi su finalni.
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0A0A0B">
-<meta property="og:image" content="https://webdron.rs/og-1200x630.png">
+<meta property="og:image" content="https://webdron.live/og-1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
