@@ -93,6 +93,16 @@ test("početne cene su iste na stranici cena, uslugama i u strukturiranim podaci
   }
 });
 
+test("početna cena snimanja dronom je na stranici usluge, bez linka na cenu sajta u paketima", async ({ request }) => {
+  const html = await (await request.get("/usluge/snimanje-dronom")).text();
+  expect(html).toContain("od 100\u00a0€");
+  expect(html).not.toContain("Od čega zavisi cena</a>");
+  expect(jsonLd(html).find((s) => s["@type"] === "Service").offers.priceSpecification).toMatchObject({ minPrice: 100, priceCurrency: "EUR" });
+  for (const slug of ["snimanje-svadbi-dronom", "snimanje-gradilista-dronom", "snimanje-nekretnina-dronom"]) {
+    expect(await (await request.get(`/usluge/${slug}`)).text(), slug).toContain("od 100\u00a0€");
+  }
+});
+
 test("paket Web shop na stranici za sajtove vodi na stranicu za web shop", async ({ request }) => {
   const html = await (await request.get("/usluge/izrada-sajtova")).text();
   expect(html).toMatch(/href="\/usluge\/izrada-web-shopa"[^>]*>Pogledajte izradu web shopa/);

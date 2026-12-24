@@ -322,7 +322,8 @@ export function ServicePage({ slug }: { slug: string }) {
             {page.packages.note && (
               <p className="flex-[0_1_340px] text-[14.5px] leading-[1.55] text-subtle">
                 {page.packages.note}
-                {slug in startingPrices && (
+                {/* Stranica o ceni govori o sajtovima; za dron je isti tekst na samoj stranici usluge */}
+                {service.group === "digital" && slug in startingPrices && (
                   <>
                     {" "}
                     <Link href={priceHref} className="text-fg underline underline-offset-3 hover:text-accent-text">

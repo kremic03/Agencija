@@ -15,7 +15,7 @@ Osnova: upiti iz Search Console-a, Google predlozi pretrage i prva strana rezult
 | Veb aplikacije | izrada web aplikacija | „Web” u naslovu i H1, jer ljudi tako pišu u pretrazi |
 | Snimanje dronom | snimanje dronom | Tekst o ceni, pitanja o dozvoli i radu van Beograda |
 
-- **Nova stranica [Cena izrade sajta](https://webdron.live/cena-izrade-sajta)** i početne cene na uslugama: sajt od 150 €, web shop i veb aplikacija od 600 €. Cene se menjaju na jednom mestu: `src/content/pricing.ts`.
+- **Nova stranica [Cena izrade sajta](https://webdron.live/cena-izrade-sajta)** i početne cene na uslugama: sajt od 150 €, web shop i veb aplikacija od 600 €, snimanje dronom od 100 €. Cene se menjaju na jednom mestu: `src/content/pricing.ts`.
 - **Nove stranice:** [Snimanje svadbi dronom](https://webdron.live/usluge/snimanje-svadbi-dronom) i [Snimanje gradilišta dronom](https://webdron.live/usluge/snimanje-gradilista-dronom).
 - **O nama** jasno kaže ko je WebDron, gde je i šta radi. To čitaju i Google i ChatGPT.
 - **Strukturirani podaci** povezuju sajt sa Google profilom preduzeća.

@@ -1,12 +1,13 @@
 /*
  * Početne cene u evrima — jedino mesto za cene na sajtu.
- * Usluga bez cene (mobilne aplikacije, snimanje dronom) se ovde ne navodi i na sajtu ide bez cene.
+ * Usluga bez cene (mobilne aplikacije) se ovde ne navodi i na sajtu ide bez cene.
  */
 
 export const startingPrices: Record<string, number> = {
   "izrada-sajtova": 150,
   "izrada-web-shopa": 600,
   "veb-aplikacije": 600,
+  "snimanje-dronom": 100,
 };
 
 export const priceHref = "/cena-izrade-sajta";

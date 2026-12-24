@@ -474,9 +474,9 @@ export const services: Service[] = [
     cardText:
       "Nekretnine, svadbe, gradilišta, emisije i priroda — sa pilotima licenciranim kod DCV.",
     seo: {
-      title: "Snimanje dronom u Beogradu i širom Srbije",
+      title: "Snimanje dronom u Beogradu, cena od 100 €",
       description:
-        "Snimanje dronom u Beogradu i širom Srbije, sa 15+ godina iskustva: nekretnine, svadbe, gradilišta, emisije i turizam. Video, fotografije i montaža.",
+        "Snimanje dronom u Beogradu i širom Srbije, cena od 100 €: nekretnine, svadbe, gradilišta, emisije i turizam. Video, fotografije i montaža.",
     },
     page: {
       title: "Snimanje dronom koje prodaje prostor, mesto i doživljaj.",
@@ -497,7 +497,7 @@ export const services: Service[] = [
       about: {
         title: "Od čega zavisi cena snimanja dronom.",
         paragraphs: [
-          "Najviše utiču lokacija i obim. Jedna zgrada u Beogradu i tura po više mesta u Srbiji nisu isti posao, pa cenu računamo prema broju lokacija, putu i trajanju snimanja.",
+          `Snimanje dronom kod nas počinje ${fromPrice("snimanje-dronom")}. Na cenu najviše utiču lokacija i obim. Jedna zgrada u Beogradu i tura po više mesta u Srbiji nisu isti posao, pa cenu računamo prema broju lokacija, putu i trajanju snimanja.`,
           "Drugi deo je ono što dobijate na kraju: samo obrađene fotografije ili i montiran video sa muzikom i verzijama za društvene mreže. Recite nam gde ćete materijal objaviti, da ne plaćate ono što vam ne treba.",
           "Treći deo su pravila leta. Za svaku lokaciju unapred proveravamo zonu, a cenu dobijate u pisanoj ponudi pre nego što se odlučite.",
         ],
@@ -528,6 +528,7 @@ export const services: Service[] = [
           {
             name: "Foto",
             audience: "Za oglase nekretnina i sajtove hotela.",
+            price: fromPrice("snimanje-dronom"),
             items: ["Snimanje na lokaciji", "Obrađene fotografije", "Isporuka preko linka"],
           },
           {
@@ -550,7 +551,7 @@ export const services: Service[] = [
         {
           question: "Koliko košta snimanje dronom?",
           answer:
-            "Na cenu najviše utiču lokacija, broj objekata ili mesta, trajanje snimanja i to da li vam trebaju samo fotografije ili i montiran video. Pošaljite lokaciju i datum, a pisanu ponudu dobijate u roku od 24 sata.",
+            `Snimanje dronom kod nas počinje ${fromPrice("snimanje-dronom")}. Na cenu najviše utiču lokacija, broj objekata ili mesta, trajanje snimanja i to da li vam trebaju samo fotografije ili i montiran video. Pošaljite lokaciju i datum, a pisanu ponudu dobijate u roku od 24 sata.`,
         },
         {
           question: "Koliko dugo traje snimanje?",
@@ -771,6 +772,10 @@ export const specialties: Service[] = [
       process: { title: "Od adrese do gotovog snimka.", steps: droneProcess },
       faqTitle: "Pitanja o snimanju nekretnina.",
       faq: [
+        {
+          question: "Koliko košta snimanje nekretnine dronom?",
+          answer: `Snimanje dronom kod nas počinje ${fromPrice("snimanje-dronom")}. Kod nekretnina na cenu najviše utiču lokacija, veličina objekta i to da li vam trebaju samo fotografije ili i montiran video. Pisanu ponudu dobijate u roku od 24 sata.`,
+        },
         {
           question: "Da li moram da budem prisutan tokom snimanja?",
           answer: "Ne morate. Pošaljite adresu i recite šta želite da istaknemo, a mi se javljamo sa terminom.",
@@ -1086,7 +1091,7 @@ export const specialties: Service[] = [
         {
           question: "Koliko košta snimanje svadbe dronom?",
           answer:
-            "Na cenu najviše utiču mesto, trajanje i to da li vam trebaju samo kadrovi ili i montiran video. Pošaljite datum i lokaciju, a pisanu ponudu dobijate u roku od 24 sata.",
+            `Snimanje dronom kod nas počinje ${fromPrice("snimanje-dronom")}. Kod svadbe na cenu najviše utiču mesto, trajanje i to da li vam trebaju samo kadrovi ili i montiran video. Pošaljite datum i lokaciju, a pisanu ponudu dobijate u roku od 24 sata.`,
         },
         {
           question: "Šta ako na dan svadbe pada kiša?",
@@ -1187,7 +1192,7 @@ export const specialties: Service[] = [
         {
           question: "Koliko košta snimanje gradilišta dronom?",
           answer:
-            "Na cenu najviše utiču lokacija, veličina gradilišta, broj dolazaka i to da li vam treba montiran video. Pisanu ponudu dobijate u roku od 24 sata.",
+            `Snimanje dronom kod nas počinje ${fromPrice("snimanje-dronom")}. Kod gradilišta na cenu najviše utiču lokacija, veličina, broj dolazaka i to da li vam treba montiran video. Pisanu ponudu dobijate u roku od 24 sata.`,
         },
         {
           question: "Koliko često treba snimati gradilište?",
