@@ -87,6 +87,10 @@ npm test            # automatski testovi (oko 2 minuta)
 
 > ⚠️ Fajl `.env.local` sadrži tajne ključeve i **nikada se ne postavlja na GitHub**.
 
+## Istorija promena
+
+Šta je menjano na sajtu i zašto: [PROMENE.md](PROMENE.md).
+
 ## Licenca
 
 Projekat je objavljen pod [MIT licencom](LICENSE).
