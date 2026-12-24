@@ -58,11 +58,13 @@ export const testimonials = allTestimonials.filter((t) => t.approved);
 export const homeFaq: Faq[] = [
   {
     question: "Koliko košta izrada sajta?",
-    answer: "Zavisi od obima projekta. Tačnu cenu dobijate u pisanoj ponudi posle besplatnih konsultacija — i ona se ne menja tokom rada.",
+    answer:
+      "Na cenu najviše utiču broj stranica, posebne funkcije i to da li su tekstovi i slike spremni. Tačnu cenu dobijate u pisanoj ponudi posle besplatnih konsultacija — i ona se ne menja tokom rada.",
   },
   {
     question: "Koliko traje izrada?",
-    answer: "Zavisi od obima projekta. Tačan rok dobijate u pisanoj ponudi.",
+    answer:
+      "Zavisi od obima projekta i od toga koliko brzo stignu materijali i vaši komentari. Tačan rok dobijate u pisanoj ponudi, a napredak vidite svake nedelje.",
   },
   {
     question: "Da li moram da znam nešto tehnički?",

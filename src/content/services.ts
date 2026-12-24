@@ -64,6 +64,8 @@ export type Service = {
     included: { title: string; items: { title: string; description: string }[] };
     /** Duži tekst o usluzi: za koga je i kako radimo */
     about?: { title: string; paragraphs: string[] };
+    /** Naslov sekcije sa podstranicama (specialties); obavezan za uslugu koja ih ima */
+    childrenTitle?: string;
     /** Prikazuje izdvojene produkcije (home.ts) pre primera radova */
     showProductions?: boolean;
     examplesTitle: string;
@@ -145,9 +147,9 @@ export const services: Service[] = [
     cardText:
       "Prezentacioni sajtovi i web shopovi koji se brzo učitavaju, pripremljeni su za pretraživače i koje sami menjate.",
     seo: {
-      title: "Izrada veb sajtova i web shopova u Beogradu",
+      title: "Izrada sajtova za firme u Beogradu i Srbiji",
       description:
-        "Izrada prezentacionih sajtova i web shopova za firme iz Beograda i cele Srbije: brzo učitavanje, prilagođeno telefonu i uređivanje bez programera.",
+        "Izrada sajta za firme iz Beograda i cele Srbije: brzo učitavanje, prilagođen telefonu, uređivanje bez programera i fiksna cena pre početka.",
     },
     page: {
       title: "Izrada veb sajtova koji se brzo učitavaju i koje sami menjate.",
@@ -165,6 +167,15 @@ export const services: Service[] = [
           { title: "Obuka i podrška", description: "Obučavamo vaš tim i ostajemo uz vas i posle objave." },
         ],
       },
+      about: {
+        title: "Šta sajt treba da uradi za vašu firmu.",
+        paragraphs: [
+          "Posetilac u prvih nekoliko sekundi traži odgovor na tri pitanja: čime se bavite, da li je to za njega i kako da vas kontaktira. Zato izrada sajta počinje od tih odgovora, a ne od boja i animacija.",
+          "Svaka važna usluga dobija svoju stranicu, sa jasnim opisom, primerima i pozivom na kontakt. Tako posetilac brže nalazi ono što traži, a Google lakše razume za koje pretrage stranica odgovara.",
+          "Sajt mora da radi i na telefonu sa sporijim internetom, pa slike i kod pripremamo tako da se stranica brzo otvori. Kada je sajt objavljen, tekstove, slike i cene menjate sami.",
+        ],
+      },
+      childrenTitle: "Prodajete proizvode preko interneta?",
       examplesTitle: "Sajtovi koje smo napravili.",
       examples: [
         {
@@ -208,8 +219,29 @@ export const services: Service[] = [
       faqTitle: "Pitanja o izradi sajtova.",
       faq: [
         {
+          question: "Koliko košta izrada sajta?",
+          answer:
+            "Na cenu najviše utiču broj stranica, posebne funkcije (npr. zakazivanje ili prodaja), broj jezika i to da li su tekstovi i slike već spremni. Posle besplatnih konsultacija dobijate pisanu ponudu sa fiksnom cenom, koja se ne menja tokom rada.",
+        },
+        {
           question: "Koliko traje izrada sajta?",
-          answer: "Zavisi od obima projekta. Tačan rok dobijate u pisanoj ponudi.",
+          answer:
+            "Zavisi od broja stranica i funkcija, a najčešće i od toga koliko brzo stignu tekstovi, slike i vaši komentari. Tačan rok dobijate u pisanoj ponudi, a napredak vidite svake nedelje.",
+        },
+        {
+          question: "Šta treba da pripremim pre početka?",
+          answer:
+            "Dovoljno je da znate čime se bavite i šta želite da posetilac uradi. Od pomoći su i logo, fotografije, spisak usluga i primeri sajtova koji vam se dopadaju. Ako nešto nemate, dogovaramo se kako da to rešimo.",
+        },
+        {
+          question: "Da li mi trebaju domen i hosting?",
+          answer:
+            "Da. Domen je adresa sajta, a hosting mesto na kome se sajt nalazi. Objašnjavamo šta da izaberete, a domen uvek treba da bude registrovan na vašu firmu.",
+        },
+        {
+          question: "Da li će sajt biti prvi na Google-u?",
+          answer:
+            "To niko ne može pošteno da garantuje. Pripremamo sve što zavisi od sajta: brzinu, naslove, opise, sitemap i jasnu strukturu. Pozicija zavisi i od konkurencije, sadržaja i preporuka drugih sajtova.",
         },
         {
           question: "Da li mogu sam da menjam sadržaj?",
@@ -252,6 +284,14 @@ export const services: Service[] = [
           { title: "Podrška posle objave", description: "Ostajemo uz vas i posle objave, uz ažuriranja za nove verzije iOS-a i Android-a." },
         ],
       },
+      about: {
+        title: "Kada vam aplikacija zaista treba.",
+        paragraphs: [
+          "Aplikacija ima smisla kada je ljudi koriste često: za zakazivanje, poručivanje, skupljanje poena ili posao na terenu. Ako vas klijent traži jednom godišnje, dobar sajt je obično bolji i jeftiniji izbor, i to ćemo vam reći na prvom razgovoru.",
+          "Zato izrada mobilne aplikacije počinje od jedne radnje koju korisnik treba da završi bez razmišljanja. Prvo pravimo prototip koji probate na svom telefonu, pa tek onda programiramo.",
+          "Pametno je krenuti od manje verzije: osnovna funkcija, prvi korisnici, pa dorada prema onome što stvarno koriste. Tako ne plaćate funkcije koje niko ne otvara.",
+        ],
+      },
       examplesTitle: "Aplikacije koje smo napravili.",
       packages: {
         title: "Cena zavisi od obima. Okvir znate unapred.",
@@ -279,8 +319,24 @@ export const services: Service[] = [
       faqTitle: "Pitanja o mobilnim aplikacijama.",
       faq: [
         {
+          question: "Koliko košta izrada mobilne aplikacije?",
+          answer:
+            "Na cenu najviše utiču broj ekrana, korisnički nalozi, plaćanje u aplikaciji, admin panel i povezivanje sa sistemima koje već koristite. Posle besplatnih konsultacija dobijate pisanu ponudu sa fiksnom cenom.",
+        },
+        {
           question: "Koliko traje izrada aplikacije?",
-          answer: "Zavisi od broja ekrana i funkcija. Tačan rok dobijate u pisanoj ponudi.",
+          answer:
+            "Zavisi od broja ekrana i funkcija. U plan ulazi i pregled koji Apple i Google rade pre objave. Tačan rok dobijate u pisanoj ponudi.",
+        },
+        {
+          question: "Da li mi treba aplikacija ili je dovoljan sajt?",
+          answer:
+            "Ako korisnik dolazi retko i traži informacije, dovoljan je sajt. Aplikacija se isplati kada je koristi redovno, kada su važna obaveštenja na telefonu ili kada mora da radi i bez interneta.",
+        },
+        {
+          question: "Čiji su nalozi u App Store-u i Google Play-u?",
+          answer:
+            "Preporučujemo da nalozi budu na ime vaše firme, da aplikacija ostane pod vašom kontrolom. Apple naplaćuje nalog godišnje, a Google jednokratno.",
         },
         {
           question: "Da li aplikacija radi i na iOS-u i na Android-u?",
@@ -324,6 +380,14 @@ export const services: Service[] = [
           { title: "Podrška posle objave", description: "Ostajemo uz vas i posle objave, da aplikacija nastavi da radi kako treba." },
         ],
       },
+      about: {
+        title: "Kada tabela više nije dovoljna.",
+        paragraphs: [
+          "Excel je odličan dok jedna osoba vodi jednu evidenciju. Problem nastaje kada istu tabelu menja više ljudi, kada postoje tri verzije istog fajla ili kada izveštaj svakog meseca neko sastavlja ručno.",
+          "Veb aplikacija po meri tada sve podatke drži na jednom mestu. Svako vidi svoj deo posla, izmene su odmah vidljive celom timu, a izveštaj nastaje sam. Otvara se u pregledaču, pa nema instalacije na svakom računaru.",
+          "Pre izrade prolazimo kroz vaš proces korak po korak. Ako posao već dobro rešava neki gotov program, reći ćemo vam. Aplikacija po meri se isplati kada se vi prilagođavate programu, a ne on vama.",
+        ],
+      },
       examplesTitle: "Aplikacije koje rade za naše klijente.",
       packages: {
         title: "Počinjemo malim korakom, rastemo sa vama.",
@@ -351,8 +415,23 @@ export const services: Service[] = [
       faqTitle: "Pitanja o veb aplikacijama.",
       faq: [
         {
+          question: "Koliko košta izrada veb aplikacije?",
+          answer:
+            "Na cenu najviše utiču broj procesa koje aplikacija pokriva, korisničke uloge, izveštaji i povezivanje sa drugim programima. Posle besplatnih konsultacija dobijate pisanu ponudu sa fiksnom cenom.",
+        },
+        {
+          question: "Koliko traje izrada?",
+          answer:
+            "Zavisi od obima. Najbrže se stiže do rezultata kada prvo rešimo jedan proces, pa ga proširujemo. Tačan rok dobijate u pisanoj ponudi, a napredak vidite svake nedelje.",
+        },
+        {
           question: "Koja je razlika između sajta i veb aplikacije?",
           answer: "Sajt predstavlja firmu posetiocima. Veb aplikacija je alat za rad — korisnici se prijavljuju, unose i obrađuju podatke.",
+        },
+        {
+          question: "Da li možemo da prenesemo podatke iz Excel-a?",
+          answer:
+            "U većini slučajeva da. Pre ponude pogledamo vaše tabele, jer od toga koliko su uredne zavisi koliko posla traži prenos.",
         },
         {
           question: "Možemo li da krenemo sa manjom verzijom?",
@@ -392,6 +471,7 @@ export const services: Service[] = [
           droneIncluded.delivery,
         ],
       },
+      childrenTitle: "Šta snimamo.",
       showProductions: true,
       examplesTitle: "Četiri oblasti, isti standard.",
       examples: [
@@ -437,6 +517,11 @@ export const services: Service[] = [
       faq: [
         droneFaq.weather,
         {
+          question: "Koliko košta snimanje dronom?",
+          answer:
+            "Na cenu najviše utiču lokacija, broj objekata ili mesta, trajanje snimanja i to da li vam trebaju samo fotografije ili i montiran video. Pošaljite lokaciju i datum, a pisanu ponudu dobijate u roku od 24 sata.",
+        },
+        {
           question: "Koliko dugo traje snimanje?",
           answer: "Zavisi od lokacije i obima. Plan kadrova dogovaramo unapred.",
         },
@@ -450,11 +535,123 @@ export const services: Service[] = [
 /*
  * Podstranice usluga: jedna stranica za jednu vrstu posla, sa svojim tekstom,
  * primerima i paketima. Ne ulaze u meni, početnu ni formu; povezane su sa
- * nadređenom uslugom (sekcija „Šta snimamo”) i međusobno.
+ * nadređenom uslugom (sekcija page.childrenTitle), međusobno i iz footera.
  *
  * PRIVREMENO: tvrdnje označene sa „PRIVREMENO” potvrditi pre objave.
  */
 export const specialties: Service[] = [
+  {
+    slug: "izrada-web-shopa",
+    parent: "izrada-sajtova",
+    name: "Izrada web shopa",
+    shortName: "Web shop",
+    group: "digital",
+    icon: "web",
+    summary: "Internet prodavnice za firme iz Srbije",
+    cardText:
+      "Internet prodavnica sa katalogom, korpom i plaćanjem karticom ili pouzećem. Proizvode i cene menjate sami.",
+    seo: {
+      title: "Izrada web shopa i internet prodavnice",
+      description:
+        "Izrada web shopa za firme iz Beograda i cele Srbije: katalog, korpa, plaćanje karticom ili pouzećem i pregled porudžbina, uz fiksnu cenu pre početka.",
+    },
+    page: {
+      title: "Izrada web shopa u kome se lako kupuje i koji sami vodite.",
+      intro:
+        "Internet prodavnice za mala i srednja preduzeća. Kupac brzo nalazi proizvod i poručuje sa telefona, a vi proizvode, slike i cene menjate bez programera.",
+      heroMedia: { kind: "browser", image: media.webShopHome, fit: "natural" },
+      included: {
+        title: "Sve što treba od proizvoda do porudžbine.",
+        items: [
+          { title: "Katalog i korpa", description: "Kategorije, stranice proizvoda i korpa, prilagođeni telefonu." },
+          { title: "Kartica ili pouzeće", description: "Kupac na kraju kupovine bira kako želi da plati." },
+          { title: "Pregled porudžbina", description: "Sve porudžbine vidite na jednom mestu." },
+          { title: "Sami menjate ponudu", description: "Proizvode, slike i cene menjate kroz pregledan panel." },
+          { title: "Tehnička SEO osnova", description: "Naslovi, opisi, sitemap i brzina pripremljeni za pretraživače." },
+          { title: "Obuka i podrška", description: "Obučavamo vaš tim i ostajemo uz vas i posle objave." },
+        ],
+      },
+      about: {
+        title: "Zašto kupci odustanu, i kako to sprečavamo.",
+        paragraphs: [
+          "Kupac najčešće odustane kada ne može da nađe proizvod, kada tek na kraju vidi cenu dostave ili kada poručivanje traži previše podataka. Zato je u dobrom web shopu put od proizvoda do porudžbine kratak, a cena i uslovi isporuke vidljivi pre poslednjeg koraka.",
+          "Većina odluka se donosi na stranici proizvoda. Tu treba da budu jasne fotografije, cena, dostupne veličine ili varijante, rok isporuke i pravila za zamenu i povraćaj. Te informacije umanjuju i broj pitanja koja vam stižu telefonom.",
+          "Internet prodavnica je i posao iza ekrana: ko pakuje, ko odgovara kupcima, kako se prate zalihe. O tome razgovaramo pre izrade, da shop prati način na koji već radite.",
+        ],
+      },
+      examplesTitle: "Web shop koji smo napravili.",
+      examples: [
+        {
+          title: "Web shop modne kolekcije",
+          tag: "Web shop",
+          image: media.webShopHome,
+          screenshot: true,
+          url: liveSites.webShopHome,
+        },
+        {
+          title: "Prijava kupaca",
+          tag: "Web shop",
+          image: media.webShopLogin,
+          screenshot: true,
+          url: liveSites.webShopLogin,
+        },
+      ],
+      packages: {
+        title: "Web shop prema vašoj ponudi.",
+        note: "Tačnu cenu dobijate u pisanoj ponudi.",
+        items: [
+          {
+            name: "Web shop",
+            audience: "Za prodaju proizvoda preko interneta.",
+            highlighted: true,
+            items: ["Katalog proizvoda i korpa", "Plaćanje karticom ili pouzećem", "Pregled porudžbina", "Obuka za vaš tim"],
+          },
+          {
+            name: "Web shop po meri",
+            audience: "Za složeniju ponudu i posebne funkcije.",
+            items: ["Analiza potreba", "Integracije sa vašim sistemima", "Višejezični sadržaj", "Podrška posle objave"],
+          },
+        ],
+      },
+      process: { title: "Četiri koraka do prve porudžbine.", steps: defaultProcess },
+      faqTitle: "Pitanja o izradi web shopa.",
+      faq: [
+        {
+          question: "Koliko košta izrada web shopa?",
+          answer:
+            "Na cenu najviše utiču broj i vrsta proizvoda (npr. veličine i boje), način plaćanja i dostave i povezivanje sa programima koje već koristite. Posle besplatnih konsultacija dobijate pisanu ponudu sa fiksnom cenom, koja se ne menja tokom rada.",
+        },
+        {
+          question: "Koliko traje izrada web shopa?",
+          answer:
+            "Zavisi od broja proizvoda i funkcija, a često i od toga kada su spremne fotografije, opisi i ugovor za plaćanje karticom. Tačan rok dobijate u pisanoj ponudi.",
+        },
+        {
+          question: "Šta treba da pripremim?",
+          answer:
+            "Spisak proizvoda sa cenama, fotografije, kratke opise i uslove isporuke, zamene i povraćaja. Ako nemate sve, možemo da krenemo sa delom ponude, a ostalo dodajete kasnije.",
+        },
+        {
+          question: "Kako se uvodi plaćanje karticom?",
+          answer:
+            "Potreban vam je ugovor sa bankom ili pružaocem platnih usluga, a mi shop povezujemo sa njihovim sistemom. Dok se to završi, možete da prodajete uz plaćanje pouzećem.",
+        },
+        {
+          question: "Mogu li sam da dodajem proizvode i menjam cene?",
+          answer: "Da. Na kraju obučimo vas i vaš tim da sami dodajete proizvode, slike i cene.",
+        },
+        {
+          question: "Može li shop da se poveže sa programom koji već koristim?",
+          answer:
+            "Zavisi od toga da li taj program podržava povezivanje. To proveravamo pre ponude, da unapred znate šta je moguće i koliko košta.",
+        },
+      ],
+      cta: {
+        title: "Recite nam šta prodajete. Ponudu dobijate za 24 sata.",
+        text: "Upitnik traje oko 3 minuta. Bez obaveze i bez tehničkog žargona.",
+      },
+    },
+  },
   {
     slug: "snimanje-nekretnina-dronom",
     parent: "snimanje-dronom",

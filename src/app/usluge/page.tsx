@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { serviceHref, servicesByGroup } from "@/content/services";
+import { serviceHref, servicesByGroup, specialties } from "@/content/services";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/structured-data";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -20,7 +20,7 @@ export default function ServicesPage() {
       <div className="container-page flex flex-col gap-12">
         <div className="flex max-w-180 flex-col gap-5">
           <h1 id="usluge-strana-naslov" className="text-page-title">
-            Usluge
+            Izrada sajtova, aplikacija i snimanje dronom
           </h1>
           <p className="text-lead">
             Sajt, aplikacija i snimak iz vazduha na jednom mestu. Recite nam cilj, a mi predlažemo rešenje i cenu koju
@@ -49,6 +49,21 @@ export default function ServicesPage() {
                   </Link>
                 </li>
               ))}
+            </ul>
+            <ul className="grid gap-x-8 md:grid-cols-2">
+              {specialties
+                .filter((s) => s.group === group)
+                .map((s) => (
+                  <li key={s.slug} className="border-b border-line">
+                    <Link href={serviceHref(s.slug)} className="group flex flex-col gap-1.5 py-5">
+                      <h3 className="flex items-center justify-between gap-4 text-[17px] leading-[1.3] font-semibold group-hover:text-accent-text">
+                        {s.name}
+                        <ArrowRightIcon className="flex-none text-subtle group-hover:text-accent-text" />
+                      </h3>
+                      <p className="text-[15px] leading-[1.5] text-muted">{s.cardText}</p>
+                    </Link>
+                  </li>
+                ))}
             </ul>
           </section>
         ))}

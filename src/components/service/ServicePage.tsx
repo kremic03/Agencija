@@ -138,10 +138,10 @@ export function ServicePage({ slug }: { slug: string }) {
   const path = serviceHref(slug);
   const parent = service.parent ? getService(service.parent) : undefined;
   const children = specialtiesOf(slug);
-  // Na dnu: podstranica nudi nadređenu uslugu i ostale podstranice, a usluga ostale usluge
-  const related = parent
-    ? [parent, ...specialtiesOf(parent.slug).filter((s) => s.slug !== slug)]
-    : services.filter((s) => s.slug !== slug);
+  const siblings = parent ? specialtiesOf(parent.slug).filter((s) => s.slug !== slug) : [];
+  const otherServices = services.filter((s) => s.slug !== slug && s.slug !== parent?.slug);
+  // Na dnu: podstranica nudi nadređenu uslugu i ostale podstranice (do tri kartice dopunjuju ostale usluge), a usluga ostale usluge
+  const related = parent ? [parent, ...siblings, ...otherServices].slice(0, Math.max(3, siblings.length + 1)) : otherServices;
 
   return (
     <>
@@ -239,8 +239,8 @@ export function ServicePage({ slug }: { slug: string }) {
       {children.length > 0 && (
         <section aria-labelledby="podstranice-naslov" className="section-y">
           <div className="container-page flex flex-col gap-10">
-            <SectionHeading id="podstranice-naslov" title="Šta snimamo." />
-            <ul className="grid gap-4 md:grid-cols-3">
+            <SectionHeading id="podstranice-naslov" title={page.childrenTitle ?? "Više o usluzi."} />
+            <ul className={`grid gap-4 ${children.length > 1 ? "md:grid-cols-3" : "md:max-w-160"}`}>
               {children.map((s) => (
                 <li key={s.slug} className="flex">
                   <Link
@@ -369,7 +369,7 @@ export function ServicePage({ slug }: { slug: string }) {
       {/* Ostale usluge */}
       <section aria-labelledby="druge-usluge-naslov" className="section-y">
         <div className="container-page flex flex-col gap-10">
-          <SectionHeading id="druge-usluge-naslov" title={parent ? "Još snimanja dronom." : "Sve to radi isti tim."} />
+          <SectionHeading id="druge-usluge-naslov" title={siblings.length > 0 ? "Još snimanja dronom." : "Sve to radi isti tim."} />
           <ul className="grid gap-4 md:grid-cols-3">
             {related.map((s) => (
                 <li key={s.slug} className="flex">

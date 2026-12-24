@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { mainNav, site } from "@/content/site";
-import { serviceHref, services } from "@/content/services";
+import { serviceHref, services, specialties } from "@/content/services";
 import { ConsentSettingsButton } from "@/components/consent/ConsentSettingsButton";
 import { InstagramIcon } from "@/components/ui/icons";
 import { Logo } from "./Logo";
@@ -69,6 +69,14 @@ export function Footer() {
                 <li key={s.slug}>
                   <Link href={serviceHref(s.slug)} className={linkClass}>
                     {s.shortName}
+                  </Link>
+                </li>
+              ))}
+              {/* Podstranice nisu u meniju, pa im je ovo link sa svake stranice */}
+              {specialties.map((s) => (
+                <li key={s.slug}>
+                  <Link href={serviceHref(s.slug)} className={linkClass}>
+                    {s.name}
                   </Link>
                 </li>
               ))}

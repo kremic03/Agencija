@@ -4,6 +4,7 @@ const pages = [
   "/",
   "/usluge",
   "/usluge/izrada-sajtova",
+  "/usluge/izrada-web-shopa",
   "/usluge/mobilne-aplikacije",
   "/usluge/veb-aplikacije",
   "/usluge/snimanje-dronom",
@@ -29,7 +30,7 @@ for (const path of pages) {
     const html = await response.text();
 
     expect(html.match(/<h1/g), "tačno jedan h1").toHaveLength(1);
-    expect(match(html, /<title>(.*?)<\/title>/)?.length, "dužina naslova").toBeLessThanOrEqual(70);
+    expect(match(html, /<title>(.*?)<\/title>/)?.length, "dužina naslova").toBeLessThanOrEqual(60);
     const description = match(html, /name="description" content="(.*?)"/) ?? "";
     expect(description.length, "dužina opisa").toBeGreaterThanOrEqual(100);
     expect(description.length, "dužina opisa").toBeLessThanOrEqual(160);
@@ -42,6 +43,7 @@ for (const path of pages) {
 
 const serviceHeadings: [string, string][] = [
   ["/usluge/izrada-sajtova", "Izrada veb sajtova"],
+  ["/usluge/izrada-web-shopa", "Izrada web shopa"],
   ["/usluge/mobilne-aplikacije", "Izrada mobilnih aplikacija"],
   ["/usluge/veb-aplikacije", "Veb aplikacije po meri"],
   ["/usluge/snimanje-dronom", "Snimanje dronom"],
@@ -64,6 +66,24 @@ test("snimanje dronom vodi na podstranice, a one nazad na njega", async ({ reque
       "Snimanje dronom",
       expect.stringContaining("dronom"),
     ]);
+  }
+});
+
+test("izrada sajtova i web shop su povezani, a web shop ima svoju putanju", async ({ request }) => {
+  expect(await (await request.get("/usluge/izrada-sajtova")).text()).toContain('href="/usluge/izrada-web-shopa"');
+  const crumbs = jsonLd(await (await request.get("/usluge/izrada-web-shopa")).text()).find((s) => s["@type"] === "BreadcrumbList");
+  expect(crumbs.itemListElement.map((i: { name: string }) => i.name)).toEqual(["Početna", "Usluge", "Izrada veb sajtova", "Izrada web shopa"]);
+});
+
+test("footer i /usluge vode na sve stranice usluga iz sitemapa", async ({ request }) => {
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  const services = [...sitemap.matchAll(/<loc>[^<]*?(\/usluge\/[a-z-]+)<\/loc>/g)].map((m) => m[1]);
+  expect(services.length).toBeGreaterThanOrEqual(8);
+  const footer = (await (await request.get("/kontakt")).text()).match(/<footer[\s\S]*<\/footer>/)![0];
+  const hub = (await (await request.get("/usluge")).text()).match(/<main[\s\S]*<\/main>/)![0];
+  for (const path of services) {
+    expect(footer, path).toContain(`href="${path}"`);
+    expect(hub, path).toContain(`href="${path}"`);
   }
 });
 

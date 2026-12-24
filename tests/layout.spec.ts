@@ -4,6 +4,8 @@ import { expect, test } from "./support/fixtures";
 const pages = [
   "/",
   "/usluge",
+  "/usluge/izrada-sajtova",
+  "/usluge/izrada-web-shopa",
   "/usluge/snimanje-dronom",
   "/usluge/snimanje-nekretnina-dronom",
   "/usluge/snimanje-dronom-za-tv-emisije",
