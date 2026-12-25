@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { projectHref, projects } from "@/content/portfolio";
+import { projectHref, projects, type Project } from "@/content/portfolio";
 import { serviceHref, services } from "@/content/services";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/structured-data";
@@ -24,10 +24,13 @@ const filters = [
   ...services.filter((s) => projects.some((p) => p.service === s.slug)).map((s) => ({ key: s.slug, label: s.shortName })),
 ];
 
+// Projekat sa pričom vodi na svoju stranicu (tamo je i dugme ka sajtu), da je nađu i posetioci i pretraživači
+const liveUrl = (p: Project) => (p.story?.length ? undefined : p.url);
+
 const cards: PortfolioCard[] = projects.map((p, i) => ({
   id: p.id,
-  href: p.url ?? projectHref(p.id),
-  external: Boolean(p.url),
+  href: liveUrl(p) ?? projectHref(p.id),
+  external: Boolean(liveUrl(p)),
   service: p.service,
   title: p.title,
   description: p.description,

@@ -270,10 +270,21 @@ test("projekat bez priče je noindex, sa ispravnim canonical", async ({ request 
   expect(html).toMatch(/rel="canonical" href="[^"]*\/portfolio\/beograd-video"/);
 });
 
-test("sitemap sadrži /usluge, a ne projekte bez priče", async ({ request }) => {
+test("sitemap sadrži /usluge i projekat sa pričom, a ne projekte bez priče", async ({ request }) => {
   const sitemap = await (await request.get("/sitemap.xml")).text();
   expect(sitemap).toContain("/usluge</loc>");
-  expect(sitemap).not.toContain("/portfolio/");
+  expect([...sitemap.matchAll(/\/portfolio\/([a-z-]+)<\/loc>/g)].map((m) => m[1])).toEqual(["web-shop-pocetna"]);
+});
+
+test("web-shop-pocetna se indeksira, ima priču i vodi na izradu web shopa i na sam shop", async ({ request }) => {
+  const html = await (await request.get("/portfolio/web-shop-pocetna")).text();
+  expect(html).not.toMatch(/name="robots" content="noindex, follow"/);
+  expect(html).toMatch(/rel="canonical" href="[^"]*\/portfolio\/web-shop-pocetna"/);
+  const main = html.match(/<main[\s\S]*<\/main>/)![0];
+  expect(main).toContain("primer našeg rada, a ne klijentski projekat");
+  expect(main).toMatch(/href="\/usluge\/izrada-web-shopa"[^>]*>Izrada web shopa<\/a>/);
+  expect(main).toContain('href="https://web-shop-iota-seven.vercel.app/store"');
+  expect(await (await request.get("/portfolio/web-shop-prijava")).text()).toMatch(/name="robots" content="noindex, follow"/);
 });
 
 test("sve slike imaju alt, a fotografije iz drona i opis", async ({ request }) => {
@@ -284,14 +295,15 @@ test("sve slike imaju alt, a fotografije iz drona i opis", async ({ request }) =
   expect(images.filter((image) => !image.includes('alt=""')).length).toBeGreaterThan(0);
 });
 
-test("portfolio vodi na svih sedam projekata: objavljene sajtove u novom prozoru, ostale na njihove stranice", async ({
+test("portfolio vodi na svih sedam projekata: sajt bez priče u novom prozoru, ostale na njihove stranice", async ({
   request,
 }) => {
   const html = await (await request.get("/portfolio")).text();
   const pages = new Set(html.match(/href="\/portfolio\/[a-z-]+"/g));
   const live = new Set(html.match(/<a href="https:\/\/web-shop-iota-seven\.vercel\.app\/[a-z]+" target="_blank" rel="noopener"/g));
-  expect(pages.size).toBe(5);
-  expect(live.size).toBe(2);
+  expect(pages.size).toBe(6);
+  expect(pages).toContain('href="/portfolio/web-shop-pocetna"');
+  expect(live.size).toBe(1);
 });
 
 test("putanja na stranici usluge vodi na /usluge", async ({ request }) => {

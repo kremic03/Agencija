@@ -23,6 +23,8 @@ export type Project = Example & {
    * indeksira i ulazi u sitemap tek kada ovo postoji, da pretraživači ne vide tanke stranice.
    */
   story?: string[];
+  /** Slug podstranice usluge na koju vodi link ispod priče, kada je bliža projektu od `service` */
+  storyService?: string;
   /** Raspored na desktopu: širina u kolonama (od 12) i visina u redovima */
   cols: number;
   rows: number;
@@ -76,6 +78,13 @@ export const projects: Project[] = [
     tag: "Web shop",
     image: media.webShopHome,
     url: liveSites.webShopHome,
+    // Opisano je samo ono što je na objavljenom shopu viđeno i isprobano 25. 12. 2026; katalog tada nije radio
+    story: [
+      "Moda se prvo gleda, pa tek onda kupuje. Zato ovaj web shop otvaraju velika fotografija i kratak naslov, a ispod njih su kategorije i izdvojeni proizvodi sa cenama. Ovo je primer našeg rada, a ne klijentski projekat: artikli su probni i ne mogu da se poruče.",
+      "Od početne do korpe put je kratak. Kliknete na proizvod i na istoj stranici vidite fotografiju, cenu i opis, a kod nekih komada i veličine i boje. Ako artikla nema, to piše na samom dugmetu. Korpa prikazuje šta ste izabrali i ukupan iznos, i pamti izbor i kada osvežite stranicu.",
+      "Na telefonu se meni otvara jednim dodirom, a korpa preko celog ekrana. Ukupan iznos i dugme za plaćanje su na dnu, uvek na istom mestu. Stranica staje u širinu ekrana, pa nema pomeranja levo-desno.",
+    ],
+    storyService: "izrada-web-shopa",
   },
   {
     id: "beograd-mostovi",

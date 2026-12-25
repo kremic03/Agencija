@@ -78,6 +78,14 @@ export function ProjectPage({ id }: { id: string }) {
             {project.story.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
+            {project.storyService && (
+              <Link
+                href={serviceHref(project.storyService)}
+                className="inline-flex min-h-11 items-center self-start text-fg underline underline-offset-3 hover:text-accent-text"
+              >
+                {getService(project.storyService).name}
+              </Link>
+            )}
           </div>
         ) : null}
 
