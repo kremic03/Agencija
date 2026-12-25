@@ -3,6 +3,11 @@
 Šta je promenjeno na sajtu, kada i zašto. Najnovije je na vrhu.
 Tačne izmene u kodu: [istorija na GitHub-u](https://github.com/kremic03/Agencija/commits/main).
 
+## 25. decembar 2026: osvežen opis web shopa
+
+- **[Web shop modne kolekcije](https://webdron.live/portfolio/web-shop-pocetna):** opis sada pominje katalog, pretragu i filtere, jer u demo prodavnici ponovo rade. Izbačena je rečenica o rasprodatim artiklima, a za veliku fotografiju piše da je na računaru.
+- **Nova slika početne strane shopa** u portfoliju i na stranicama usluga, jer su se tekst i artikli na njoj promenili.
+
 ## 25. decembar 2026: prvi opisan projekat u portfoliju
 
 - **[Web shop modne kolekcije](https://webdron.live/portfolio/web-shop-pocetna)** ima opis, pa stranica sada sme u Google i nalazi se u sitemap-u. U tekstu piše da je to primer našeg rada, a ne klijentski projekat.
