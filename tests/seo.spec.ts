@@ -103,6 +103,31 @@ test("naslov „Još snimanja dronom” je samo na podstranicama za dron", async
   expect(await (await request.get("/usluge/snimanje-svadbi-dronom")).text()).toContain("Još snimanja dronom");
 });
 
+test("linkovi u čestim pitanjima stoje uz svoje pitanje i vode na postojeće stranice", async ({ request }) => {
+  const expected: Record<string, [question: string, href: string, label: string][]> = {
+    "/": [["Koliko košta izrada sajta?", "/cena-izrade-sajta", "Pogledajte početne cene"]],
+    "/usluge/izrada-sajtova": [
+      ["Koliko košta izrada sajta?", "/cena-izrade-sajta", "Pogledajte početne cene"],
+      ["Da li radite i redizajn postojećeg sajta?", "/usluge/redizajn-sajta", "Pogledajte redizajn sajta"],
+    ],
+    "/usluge/izrada-web-shopa": [["Koliko košta izrada web shopa?", "/cena-izrade-sajta", "Pogledajte početne cene"]],
+    "/usluge/mobilne-aplikacije": [
+      ["Da li mi treba aplikacija ili je dovoljan sajt?", "/usluge/izrada-sajtova", "Pogledajte izradu sajtova"],
+    ],
+    // Pitanja bez linka ostaju ista
+    "/usluge/snimanje-dronom": [],
+  };
+  for (const [path, links] of Object.entries(expected)) {
+    const main = (await (await request.get(path)).text()).match(/<main[\s\S]*<\/main>/)![0];
+    const found = (main.match(/<details[\s\S]*?<\/details>/g) ?? []).flatMap((item) => {
+      const link = item.match(/<a [^>]*href="([^"]*)"[^>]*>([^<]*)<\/a>/);
+      return link ? [[item.match(/<summary[^>]*>([^<]*)/)![1], link[1], link[2]]] : [];
+    });
+    expect(found, path).toEqual(links);
+    for (const [, href] of links) expect((await request.get(href)).status(), href).toBe(200);
+  }
+});
+
 test("početna ima tekstualne linkove ka podstranicama i ceni", async ({ request }) => {
   const main = (await (await request.get("/")).text()).match(/<main[\s\S]*<\/main>/)![0];
   for (const [path, label] of [

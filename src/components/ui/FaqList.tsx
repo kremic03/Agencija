@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Faq } from "@/content/services";
 import { MinusIcon, PlusIcon } from "./icons";
 
@@ -17,7 +18,15 @@ export function FaqList({ items }: { items: Faq[] }) {
               <MinusIcon className="hidden group-open:block" />
             </span>
           </summary>
-          <p className="pr-14 pb-6 text-base leading-[1.6] text-pretty text-muted">{item.answer}</p>
+          <p className={`pr-14 text-base leading-[1.6] text-pretty text-muted ${item.link ? "pb-1" : "pb-6"}`}>{item.answer}</p>
+          {item.link && (
+            <Link
+              href={item.link.href}
+              className="mb-4 inline-flex min-h-11 items-center text-base text-fg underline underline-offset-3 hover:text-accent-text"
+            >
+              {item.link.label}
+            </Link>
+          )}
         </details>
       ))}
     </div>

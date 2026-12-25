@@ -3,7 +3,7 @@
  * Meni, početna, footer, forma, sitemap i stranice usluga čitaju odavde.
  */
 
-import { fromPrice } from "./pricing";
+import { fromPrice, priceHref } from "./pricing";
 import { belgradeVideo, droneVideo, liveSites, media, type Media, type VideoSource } from "./media";
 
 export type ServiceGroup = "digital" | "video";
@@ -16,7 +16,12 @@ export const serviceGroups: Record<ServiceGroup, string> = {
 export type ServiceIconName = "web" | "mobile" | "webapp" | "drone";
 
 export type Step = { title: string; description: string };
-export type Faq = { question: string; answer: string };
+export type Faq = {
+  question: string;
+  answer: string;
+  /** Link ispod odgovora, ka stranici koja o tome govori detaljnije */
+  link?: { href: string; label: string };
+};
 export type Package = {
   name: string;
   audience: string;
@@ -229,6 +234,7 @@ export const services: Service[] = [
           question: "Koliko košta izrada sajta?",
           answer:
             `Izrada sajta kod nas počinje ${fromPrice("izrada-sajtova")}. Na cenu najviše utiču broj stranica, posebne funkcije (npr. zakazivanje ili prodaja), broj jezika i to da li su tekstovi i slike već spremni. Posle besplatnih konsultacija dobijate pisanu ponudu sa fiksnom cenom, koja se ne menja tokom rada.`,
+          link: { href: priceHref, label: "Pogledajte početne cene" },
         },
         {
           question: "Koliko traje izrada sajta?",
@@ -257,6 +263,7 @@ export const services: Service[] = [
         {
           question: "Da li radite i redizajn postojećeg sajta?",
           answer: "Da. Preuzimamo postojeći sadržaj, a adrese stranica čuvamo ili preusmeravamo da posetioci i pretraživači ne izgube put.",
+          link: { href: "/usluge/redizajn-sajta", label: "Pogledajte redizajn sajta" },
         },
         {
           question: "Da li pravite sajtove u WordPress-u?",
@@ -355,6 +362,7 @@ export const services: Service[] = [
           question: "Da li mi treba aplikacija ili je dovoljan sajt?",
           answer:
             "Ako korisnik dolazi retko i traži informacije, dovoljan je sajt. Aplikacija se isplati kada je koristi redovno, kada su važna obaveštenja na telefonu ili kada mora da radi i bez interneta.",
+          link: { href: "/usluge/izrada-sajtova", label: "Pogledajte izradu sajtova" },
         },
         {
           question: "Čiji su nalozi u App Store-u i Google Play-u?",
@@ -664,6 +672,7 @@ export const specialties: Service[] = [
           question: "Koliko košta izrada web shopa?",
           answer:
             `Izrada web shopa kod nas počinje ${fromPrice("izrada-web-shopa")}. Na cenu najviše utiču broj i vrsta proizvoda (npr. veličine i boje), način plaćanja i dostave i povezivanje sa programima koje već koristite. Posle besplatnih konsultacija dobijate pisanu ponudu sa fiksnom cenom, koja se ne menja tokom rada.`,
+          link: { href: priceHref, label: "Pogledajte početne cene" },
         },
         {
           question: "Koliko traje izrada web shopa?",

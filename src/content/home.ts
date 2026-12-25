@@ -4,7 +4,7 @@
  * PRIVREMENO: utisci klijenata su mesta za prave podatke. Utiske objavljivati
  * samo uz pisanu dozvolu klijenta.
  */
-import { fromPrice } from "./pricing";
+import { fromPrice, priceHref } from "./pricing";
 import type { Faq } from "./services";
 
 export const hero = {
@@ -61,6 +61,7 @@ export const homeFaq: Faq[] = [
     question: "Koliko košta izrada sajta?",
     answer:
       `Prezentacioni sajt počinje ${fromPrice("izrada-sajtova")}, a web shop i veb aplikacija ${fromPrice("izrada-web-shopa")}. Na cenu najviše utiču broj stranica, posebne funkcije i to da li su tekstovi i slike spremni. Tačnu cenu dobijate u pisanoj ponudi posle besplatnih konsultacija — i ona se ne menja tokom rada.`,
+    link: { href: priceHref, label: "Pogledajte početne cene" },
   },
   {
     question: "Koliko traje izrada?",
