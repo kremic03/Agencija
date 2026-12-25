@@ -157,7 +157,7 @@ export const services: Service[] = [
         "Izrada sajta za firme i preduzetnike iz Beograda i cele Srbije: brz, prilagođen telefonu, sami ga menjate. Cena od 150 €, fiksna pre početka.",
     },
     page: {
-      title: "Izrada sajtova koji se brzo učitavaju i koje sami menjate.",
+      title: "Izrada sajtova u Beogradu koje sami menjate.",
       intro:
         "Prezentacioni sajtovi za mala i srednja preduzeća i preduzetnike iz Beograda i cele Srbije. Tekstove, slike i cene menjate sami, bez programera.",
       heroMedia: { kind: "browser", image: media.webShopHome, fit: "natural" },
@@ -480,7 +480,7 @@ export const services: Service[] = [
         "Snimanje dronom u Beogradu i širom Srbije, cena od 100 €: nekretnine, svadbe, gradilišta, emisije i turizam. Video, fotografije i montaža.",
     },
     page: {
-      title: "Snimanje dronom koje prodaje prostor, mesto i doživljaj.",
+      title: "Snimanje dronom u Beogradu i celoj Srbiji.",
       intro:
         "Za agente za nekretnine, investitore, mladence, produkcije, hotele i organizatore događaja. Piloti licencirani kod DCV i gotov materijal spreman za objavu.",
       heroMedia: { kind: "video" },
@@ -559,9 +559,10 @@ export const services: Service[] = [
           answer: "Zavisi od lokacije i obima. Plan kadrova dogovaramo unapred.",
         },
         {
+          // Izvor: https://www.mod.gov.rs/multimedia/dodaci/postupak_za_snimanje_iz_vazduha_lat_1725354788.pdf
           question: "Da li je potrebna dozvola za snimanje dronom?",
           answer:
-            "Naš pilot ima dozvolu Direktorata civilnog vazduhoplovstva za upravljanje dronom. Da li je potrebno i odobrenje za sam let zavisi od lokacije, visine i vrste leta: za pojedine zone izdaje ga Direktorat, a za snimanje iz vazduha može biti potrebno i odobrenje Ministarstva odbrane. Pre dogovora o terminu proveravamo šta važi za vašu lokaciju i javljamo vam.",
+            "Da. Naš pilot ima dozvolu Direktorata civilnog vazduhoplovstva za upravljanje dronom. Za snimanje iz vazduha potrebno je i odobrenje Ministarstva odbrane, a zahtev se podnosi 30 dana pre snimanja. Za pojedine lokacije i letove potrebno je i odobrenje Direktorata. Zato nam se javite što ranije. Pre dogovora o terminu proveravamo šta važi za vašu lokaciju.",
         },
         {
           question: "Snimate li i van Beograda?",
