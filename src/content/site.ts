@@ -10,6 +10,8 @@ export const site = {
   // Vizuelni identitet: design_handoff_webdron_identitet/README.md
   name: "WebDron agencija",
   shortName: "WebDron",
+  // Naziv na Google profilu i Instagramu; footer, /kontakt i alternateName u strukturiranim podacima
+  profileName: "Izradi Sajt agencija",
   // PRIVREMENO: pravni podaci za footer i politiku privatnosti (prazno = ne prikazuje se).
   // Obavezni pre objave (Zakon o privrednim društvima, Zakon o elektronskoj trgovini):
   // poslovno ime iz APR-a (npr. „WebDron Nikola Kremić PR Beograd”), matični broj, PIB i sedište.

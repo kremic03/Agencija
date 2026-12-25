@@ -14,7 +14,7 @@ export function organizationSchema() {
     "@type": "Organization",
     "@id": organizationId,
     name: site.name,
-    alternateName: site.shortName,
+    alternateName: [site.shortName, site.profileName],
     url: absoluteUrl("/"),
     // Google traži rastersku sliku od bar 112×112 px
     logo: absoluteUrl("/android-chrome-512.png"),

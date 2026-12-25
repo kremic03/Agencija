@@ -181,6 +181,16 @@ test("podaci o firmi: kontakt i Beograd, bez izmišljenih ocena", async ({ reque
   expect(organization.aggregateRating).toBeUndefined();
 });
 
+test("naziv sa Google profila je u footeru, na /kontakt i u podacima o firmi", async ({ request }) => {
+  const html = await (await request.get("/kontakt")).text();
+  const visible = html.replace(/<script[\s\S]*?<\/script>/g, "");
+  const inFooter = visible.match(/<footer[\s\S]*<\/footer>/)![0];
+  expect(inFooter).toContain("Izradi Sajt agencija");
+  expect(visible.replace(inFooter, "")).toContain("Izradi Sajt agencija");
+  const organization = jsonLd(await (await request.get("/")).text()).find((s) => s["@type"] === "Organization");
+  expect(organization.alternateName).toEqual(["WebDron", "Izradi Sajt agencija"]);
+});
+
 test("nepoznat projekat i stranica vraćaju 404", async ({ request }) => {
   expect((await request.get("/portfolio/nepostoji")).status()).toBe(404);
   expect((await request.get("/nepostoji")).status()).toBe(404);

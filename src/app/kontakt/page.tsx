@@ -36,6 +36,9 @@ function DirectContact({ className = "" }: { className?: string }) {
         {site.email}
       </a>
       {details && <p className="pt-1.5 text-sm leading-normal text-subtle">{details}</p>}
+      <p className="pt-1.5 text-sm leading-normal text-subtle">
+        {site.shortName} je na Google-u i Instagramu {site.profileName}.
+      </p>
     </div>
   );
 }

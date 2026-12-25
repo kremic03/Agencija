@@ -28,6 +28,9 @@ export function Footer() {
           <div className="flex max-w-95 flex-[2_1_300px] flex-col gap-5">
             <Logo withLabel />
             <p className="text-[15px] leading-[1.6] text-pretty text-muted">{site.tagline}</p>
+            <p className="text-[15px] leading-[1.6] text-pretty text-muted">
+              {site.shortName} je na Google-u i Instagramu {site.profileName}.
+            </p>
             <div className="flex flex-col gap-1">
               <a href={`mailto:${site.email}`} className="flex min-h-9 items-center text-[15px] font-medium hover:text-accent-text">
                 {site.email}

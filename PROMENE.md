@@ -3,6 +3,11 @@
 Šta je promenjeno na sajtu, kada i zašto. Najnovije je na vrhu.
 Tačne izmene u kodu: [istorija na GitHub-u](https://github.com/kremic03/Agencija/commits/main).
 
+## 25. decembar 2026: povezan naziv sa Google profila
+
+- **Footer i Kontakt** kažu da je WebDron na Google-u i Instagramu „Izradi Sajt agencija”, da posetioci sa profila znaju da su na pravom sajtu.
+- **Strukturirani podaci** navode taj naziv kao drugo ime firme. Menja se na jednom mestu: `profileName` u `src/content/site.ts`.
+
 ## 24. decembar 2026: SEO, drugi krug (ključne reči)
 
 Osnova: upiti iz Search Console-a, Google predlozi pretrage i prva strana rezultata za Srbiju.
