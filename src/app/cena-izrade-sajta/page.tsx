@@ -12,7 +12,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export const metadata = pageMetadata({
   title: "Cena izrade sajta: od 150 €, web shop od 600 €",
   description:
-    "Koliko košta izrada sajta: prezentacioni sajt od 150 €, web shop i veb aplikacija od 600 €. Šta utiče na cenu i kako da dobijete tačnu ponudu.",
+    "Koliko košta izrada sajta: prezentacioni sajt od 150 €, mobilna aplikacija od 200 €, web shop i veb aplikacija od 600 €. Šta utiče na cenu.",
   path: priceHref,
 });
 
@@ -22,6 +22,12 @@ const prices = [
     name: "Prezentacioni sajt",
     text: "Za firme i preduzetnike kojima treba da ih klijenti nađu i kontaktiraju.",
     link: "Izrada sajtova",
+  },
+  {
+    slug: "mobilne-aplikacije",
+    name: "Mobilna aplikacija",
+    text: "Za rezervacije, loyalty programe i interne procese, na iOS-u i Android-u.",
+    link: "Mobilne aplikacije",
   },
   {
     slug: "izrada-web-shopa",
@@ -49,7 +55,7 @@ const factors = [
 const faq: Faq[] = [
   {
     question: "Koliko košta izrada sajta u Srbiji?",
-    answer: `Kod nas prezentacioni sajt počinje ${fromPrice("izrada-sajtova")}, a web shop i veb aplikacija ${fromPrice("izrada-web-shopa")}. Konačna cena zavisi od broja stranica, funkcija i materijala koji imate. Dobijate je u pisanoj ponudi, pre početka rada.`,
+    answer: `Kod nas prezentacioni sajt počinje ${fromPrice("izrada-sajtova")}, mobilna aplikacija ${fromPrice("mobilne-aplikacije")}, a web shop i veb aplikacija ${fromPrice("izrada-web-shopa")}. Konačna cena zavisi od broja stranica, funkcija i materijala koji imate. Dobijate je u pisanoj ponudi, pre početka rada.`,
   },
   {
     question: "Da li se cena menja tokom izrade?",
@@ -79,10 +85,11 @@ export default function PricePage() {
         <div className="container-page flex flex-col gap-12">
           <div className="flex max-w-180 flex-col gap-5">
             <h1 id="cena-naslov" className="text-page-title">
-              Cena izrade sajta, web shopa i veb aplikacije
+              Cena izrade sajta, web shopa i aplikacije
             </h1>
             <p className="text-lead">
-              Prezentacioni sajt počinje {fromPrice("izrada-sajtova")}, a web shop i veb aplikacija{" "}
+              Prezentacioni sajt počinje {fromPrice("izrada-sajtova")}, mobilna aplikacija{" "}
+              {fromPrice("mobilne-aplikacije")}, a web shop i veb aplikacija{" "}
               {fromPrice("izrada-web-shopa")}. Tačnu cenu dobijate u pisanoj ponudi i ona se ne menja tokom rada.
             </p>
           </div>

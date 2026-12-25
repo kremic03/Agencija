@@ -3,6 +3,10 @@
 Šta je promenjeno na sajtu, kada i zašto. Najnovije je na vrhu.
 Tačne izmene u kodu: [istorija na GitHub-u](https://github.com/kremic03/Agencija/commits/main).
 
+## 25. decembar 2026: početna cena mobilnih aplikacija
+
+- **Mobilna aplikacija od 200 €:** na stranici usluge (paket „MVP”, pitanje o ceni, opis za Google) i na stranici [Cena izrade sajta](https://webdron.live/cena-izrade-sajta).
+
 ## 25. decembar 2026: povezan naziv sa Google profila
 
 - **Footer i Kontakt** kažu da je WebDron na Google-u i Instagramu „Izradi Sajt agencija”, da posetioci sa profila znaju da su na pravom sajtu.

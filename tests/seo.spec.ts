@@ -82,7 +82,7 @@ test("izrada sajtova i web shop su povezani, a web shop ima svoju putanju", asyn
 
 test("početne cene su iste na stranici cena, uslugama i u strukturiranim podacima", async ({ request }) => {
   const priceList = await (await request.get("/cena-izrade-sajta")).text();
-  for (const [slug, price] of [["izrada-sajtova", 150], ["izrada-web-shopa", 600], ["veb-aplikacije", 600]] as const) {
+  for (const [slug, price] of [["izrada-sajtova", 150], ["mobilne-aplikacije", 200], ["izrada-web-shopa", 600], ["veb-aplikacije", 600]] as const) {
     expect(priceList).toContain(`href="/usluge/${slug}"`);
     expect(priceList).toContain(`od ${price}\u00a0€`);
     const html = await (await request.get(`/usluge/${slug}`)).text();

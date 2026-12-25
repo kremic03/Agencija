@@ -288,7 +288,7 @@ export const services: Service[] = [
     seo: {
       title: "Izrada mobilnih aplikacija za iOS i Android",
       description:
-        "Izrada mobilnih aplikacija za iOS i Android, agencija iz Beograda: rezervacije, loyalty programi i interni alati, od ideje do objave u prodavnicama.",
+        "Izrada mobilnih aplikacija za iOS i Android, cena od 200 €: rezervacije, loyalty programi i interni alati, od ideje do objave u prodavnicama.",
     },
     page: {
       title: "Izrada mobilnih aplikacija koje vaši klijenti zaista koriste.",
@@ -322,6 +322,7 @@ export const services: Service[] = [
           {
             name: "MVP",
             audience: "Za proveru ideje sa prvim korisnicima.",
+            price: fromPrice("mobilne-aplikacije"),
             items: ["Dizajn ekrana", "Osnovna funkcija aplikacije", "Objava u prodavnicama"],
           },
           {
@@ -343,7 +344,7 @@ export const services: Service[] = [
         {
           question: "Koliko košta izrada mobilne aplikacije?",
           answer:
-            "Na cenu najviše utiču broj ekrana, korisnički nalozi, plaćanje u aplikaciji, admin panel i povezivanje sa sistemima koje već koristite. Posle besplatnih konsultacija dobijate pisanu ponudu sa fiksnom cenom.",
+            `Izrada mobilne aplikacije kod nas počinje ${fromPrice("mobilne-aplikacije")}. Na cenu najviše utiču broj ekrana, korisnički nalozi, plaćanje u aplikaciji, admin panel i povezivanje sa sistemima koje već koristite. Posle besplatnih konsultacija dobijate pisanu ponudu sa fiksnom cenom.`,
         },
         {
           question: "Koliko traje izrada aplikacije?",
