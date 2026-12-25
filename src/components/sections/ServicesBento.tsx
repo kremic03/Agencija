@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { media } from "@/content/media";
+import { priceHref } from "@/content/pricing";
 import { getService, serviceGroups, serviceHref, type Service } from "@/content/services";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -18,6 +19,16 @@ function CardText({ service, className = "" }: { service: Service; className?: s
     </div>
   );
 }
+
+// Najtraženije podstranice; ostale su u footeru i na /usluge
+const moreLinks = [
+  ...["izrada-web-shopa", "redizajn-sajta"].map((slug) => ({ label: getService(slug).name, href: serviceHref(slug) })),
+  { label: "Cena izrade sajta", href: priceHref },
+  ...["snimanje-nekretnina-dronom", "snimanje-svadbi-dronom", "snimanje-gradilista-dronom"].map((slug) => ({
+    label: getService(slug).name,
+    href: serviceHref(slug),
+  })),
+];
 
 /** Bento raspored 7/5 i 5/7 kolona — svaka kartica ima drugačiji medij */
 export function ServicesBento() {
@@ -104,6 +115,18 @@ export function ServicesBento() {
             </Link>
           </div>
 
+          <ul aria-label="Još usluga i cene" className="flex flex-wrap gap-x-8 pt-2">
+            {moreLinks.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="flex min-h-11 items-center text-[15px] font-medium text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent-text"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

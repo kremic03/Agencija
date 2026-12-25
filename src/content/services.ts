@@ -180,7 +180,7 @@ export const services: Service[] = [
           "Sajt mora da radi i na telefonu sa sporijim internetom, pa slike i kod pripremamo tako da se stranica brzo otvori. Kada je sajt objavljen, tekstove, slike i cene menjate sami.",
         ],
       },
-      childrenTitle: "Prodajete proizvode preko interneta?",
+      childrenTitle: "Treba vam prodavnica ili novi izgled sajta?",
       examplesTitle: "Sajtovi koje smo napravili.",
       examples: [
         {
@@ -699,6 +699,108 @@ export const specialties: Service[] = [
         title: "Recite nam šta prodajete. Ponudu dobijate za 24 sata.",
         text: "Upitnik traje oko 3 minuta. Bez obaveze i bez tehničkog žargona.",
       },
+    },
+  },
+  {
+    slug: "redizajn-sajta",
+    parent: "izrada-sajtova",
+    name: "Redizajn sajta",
+    shortName: "Redizajn sajta",
+    group: "digital",
+    icon: "web",
+    summary: "Novi izgled za postojeći sajt",
+    cardText: "Novi izgled za sajt koji već imate, uz čuvanje sadržaja i adresa stranica.",
+    seo: {
+      title: "Redizajn sajta za firme u Beogradu i Srbiji",
+      description:
+        "Redizajn sajta za firme iz Beograda i cele Srbije: novi izgled, prilagođen telefonu, uz čuvanje sadržaja i adresa stranica. Fiksna cena pre početka.",
+    },
+    page: {
+      title: "Redizajn sajta, bez gubitka onoga što već radi.",
+      intro:
+        "Za firme čiji je sajt zastareo, spor ili nezgodan na telefonu. Zadržavamo sadržaj koji vredi, a ostalo pravimo iznova.",
+      heroMedia: { kind: "browser", image: media.webShopHome, fit: "natural" },
+      included: {
+        title: "Šta dobijate redizajnom.",
+        items: [
+          { title: "Pregled postojećeg sajta", description: "Gledamo koje stranice posetioci koriste i šta ih zaustavlja." },
+          { title: "Novi dizajn", description: "Izgled usklađen sa vašim brendom, bez generičkih šablona." },
+          { title: "Prilagođen telefonu", description: "Sajt se lako koristi na telefonu, tabletu i računaru." },
+          { title: "Prenos sadržaja", description: "Preuzimamo tekstove i slike koje želite da zadržite." },
+          { title: "Sačuvane adrese", description: "Stare adrese stranica čuvamo ili preusmeravamo na nove." },
+          { title: "Jednostavno uređivanje", description: "Posle obuke sami menjate tekstove, slike i cene." },
+        ],
+      },
+      about: {
+        title: "Kada je vreme za redizajn.",
+        paragraphs: [
+          "Redizajn ima smisla kada se sajt teško koristi na telefonu, sporo otvara ili više ne opisuje ono čime se bavite. Čest razlog je i to što za svaku izmenu morate da zovete programera.",
+          "Najveći rizik su izgubljene adrese. Ako stara stranica nestane, posetilac i Google dolaze na grešku. Zato pre početka popisujemo postojeće stranice i za svaku određujemo gde vodi na novom sajtu.",
+          "Ponekad je dovoljna manja izmena. Ako vam ne treba ceo redizajn, reći ćemo vam to na prvom razgovoru.",
+        ],
+      },
+      // Web shop nije redizajn, pa naslov to jasno kaže; zameniti pravim redizajnom kada ga bude
+      examplesTitle: "Web shop koji smo napravili.",
+      examples: [
+        {
+          title: "Web shop modne kolekcije",
+          tag: "Web shop",
+          image: media.webShopHome,
+          screenshot: true,
+          url: liveSites.webShopHome,
+        },
+        {
+          title: "Prijava kupaca",
+          tag: "Web shop",
+          image: media.webShopLogin,
+          screenshot: true,
+          url: liveSites.webShopLogin,
+        },
+      ],
+      packages: {
+        title: "Od osvežavanja do potpuno novog sajta.",
+        note: "Tačnu cenu dobijate u pisanoj ponudi.",
+        items: [
+          {
+            name: "Novi izgled",
+            audience: "Za sajt čiji je sadržaj i dalje dobar.",
+            items: ["Novi dizajn", "Prilagođen telefonu", "Prenos sadržaja", "Preusmerenje starih adresa"],
+          },
+          {
+            name: "Novi izgled i sadržaj",
+            audience: "Za firme koje su promenile ponudu.",
+            items: ["Sve iz prvog paketa", "Nova struktura stranica", "Dorada tekstova", "Obuka za uređivanje"],
+          },
+        ],
+      },
+      process: { title: "Četiri koraka. Bez iznenađenja.", steps: defaultProcess },
+      faqTitle: "Pitanja o redizajnu sajta.",
+      faq: [
+        {
+          question: "Koliko košta redizajn sajta?",
+          answer:
+            "Zavisi od broja stranica, posebnih funkcija i toga koliko sadržaja prenosimo. Pošaljite nam adresu sajta, a pisanu ponudu sa fiksnom cenom dobijate posle besplatnih konsultacija.",
+        },
+        {
+          question: "Da li ću izgubiti pozicije na Google-u?",
+          answer:
+            "Posle većih izmena pozicije mogu privremeno da se pomere i to niko ne može da isključi. Rizik smanjujemo tako što čuvamo dobar sadržaj i preusmeravamo stare adrese na nove.",
+        },
+        {
+          question: "Da li stari sajt radi tokom izrade?",
+          answer: "Da. Novi sajt pravimo odvojeno, a stari ostaje na internetu do objave novog.",
+        },
+        {
+          question: "Da li možete da redizajnirate WordPress sajt?",
+          answer:
+            "Da. Preuzimamo sadržaj, a novi sajt programiramo od početka, bez WordPress-a. Tekstove, slike i cene i dalje menjate sami.",
+        },
+        {
+          question: "Da li zadržavam isti domen?",
+          answer: "Da. Domen ostaje isti i treba da bude registrovan na vašu firmu.",
+        },
+      ],
+      cta: defaultCta,
     },
   },
   {

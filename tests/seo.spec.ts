@@ -5,6 +5,7 @@ const pages = [
   "/usluge",
   "/usluge/izrada-sajtova",
   "/usluge/izrada-web-shopa",
+  "/usluge/redizajn-sajta",
   "/usluge/mobilne-aplikacije",
   "/usluge/veb-aplikacije",
   "/usluge/snimanje-dronom",
@@ -45,11 +46,12 @@ for (const path of pages) {
 }
 
 const serviceHeadings: [string, string][] = [
-  ["/usluge/izrada-sajtova", "Izrada sajtova"],
+  ["/usluge/izrada-sajtova", "Izrada sajtova u Beogradu"],
   ["/usluge/izrada-web-shopa", "Izrada web shopa"],
+  ["/usluge/redizajn-sajta", "Redizajn sajta"],
   ["/usluge/mobilne-aplikacije", "Izrada mobilnih aplikacija"],
   ["/usluge/veb-aplikacije", "Izrada web aplikacija"],
-  ["/usluge/snimanje-dronom", "Snimanje dronom"],
+  ["/usluge/snimanje-dronom", "Snimanje dronom u Beogradu"],
   ["/usluge/snimanje-nekretnina-dronom", "Snimanje nekretnina dronom"],
   ["/usluge/snimanje-dronom-za-tv-emisije", "Snimanje dronom za TV emisije"],
   ["/usluge/snimanje-prirode-dronom", "Snimanje prirode dronom"],
@@ -78,6 +80,47 @@ test("izrada sajtova i web shop su povezani, a web shop ima svoju putanju", asyn
   expect(await (await request.get("/usluge/izrada-sajtova")).text()).toContain('href="/usluge/izrada-web-shopa"');
   const crumbs = jsonLd(await (await request.get("/usluge/izrada-web-shopa")).text()).find((s) => s["@type"] === "BreadcrumbList");
   expect(crumbs.itemListElement.map((i: { name: string }) => i.name)).toEqual(["Početna", "Usluge", "Izrada sajtova", "Izrada web shopa"]);
+});
+
+test("redizajn sajta: povezan sa izradom sajtova, u sitemapu, sa svojim canonical i bez cene", async ({ request }) => {
+  expect(await (await request.get("/usluge/izrada-sajtova")).text()).toContain('href="/usluge/redizajn-sajta"');
+  expect(await (await request.get("/sitemap.xml")).text()).toContain("/usluge/redizajn-sajta</loc>");
+  const html = await (await request.get("/usluge/redizajn-sajta")).text();
+  expect(html).toMatch(/rel="canonical" href="[^"]*\/usluge\/redizajn-sajta"/);
+  const schemas = jsonLd(html);
+  const crumbs = schemas.find((s) => s["@type"] === "BreadcrumbList");
+  expect(crumbs.itemListElement.map((i: { name: string }) => i.name)).toEqual(["Početna", "Usluge", "Izrada sajtova", "Redizajn sajta"]);
+  const service = schemas.find((s) => s["@type"] === "Service");
+  expect(service.name).toBe("Redizajn sajta");
+  expect(service.offers).toBeUndefined();
+  expect(html.match(/<main[\s\S]*<\/main>/)![0]).not.toMatch(/\d\s*€|Najčešći izbor/);
+});
+
+test("naslov „Još snimanja dronom” je samo na podstranicama za dron", async ({ request }) => {
+  for (const slug of ["izrada-web-shopa", "redizajn-sajta"]) {
+    expect(await (await request.get(`/usluge/${slug}`)).text(), slug).not.toContain("Još snimanja dronom");
+  }
+  expect(await (await request.get("/usluge/snimanje-svadbi-dronom")).text()).toContain("Još snimanja dronom");
+});
+
+test("početna ima tekstualne linkove ka podstranicama i ceni", async ({ request }) => {
+  const main = (await (await request.get("/")).text()).match(/<main[\s\S]*<\/main>/)![0];
+  for (const [path, label] of [
+    ["/usluge/izrada-web-shopa", "Izrada web shopa"],
+    ["/usluge/redizajn-sajta", "Redizajn sajta"],
+    ["/cena-izrade-sajta", "Cena izrade sajta"],
+    ["/usluge/snimanje-nekretnina-dronom", "Snimanje nekretnina dronom"],
+    ["/usluge/snimanje-svadbi-dronom", "Snimanje svadbi dronom"],
+    ["/usluge/snimanje-gradilista-dronom", "Snimanje gradilišta dronom"],
+  ]) {
+    expect(main, path).toMatch(new RegExp(`href="${path}"[^>]*>${label}</a>`));
+  }
+});
+
+test("odgovor o dozvolama za dron navodi Ministarstvo odbrane i rok od 30 dana", async ({ request }) => {
+  const html = await (await request.get("/usluge/snimanje-dronom")).text();
+  expect(html).toContain("potrebno je i odobrenje Ministarstva odbrane, a zahtev se podnosi 30 dana pre snimanja");
+  expect(html).not.toContain("može biti potrebno");
 });
 
 test("početne cene su iste na stranici cena, uslugama i u strukturiranim podacima", async ({ request }) => {

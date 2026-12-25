@@ -241,7 +241,7 @@ export function ServicePage({ slug }: { slug: string }) {
         <section aria-labelledby="podstranice-naslov" className="section-y">
           <div className="container-page flex flex-col gap-10">
             <SectionHeading id="podstranice-naslov" title={page.childrenTitle ?? "Više o usluzi."} />
-            <ul className={`grid gap-4 ${children.length > 1 ? "md:grid-cols-3" : "md:max-w-160"}`}>
+            <ul className={`grid gap-4 ${children.length > 2 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
               {children.map((s) => (
                 <li key={s.slug} className="flex">
                   <Link
@@ -384,7 +384,7 @@ export function ServicePage({ slug }: { slug: string }) {
       {/* Ostale usluge */}
       <section aria-labelledby="druge-usluge-naslov" className="section-y">
         <div className="container-page flex flex-col gap-10">
-          <SectionHeading id="druge-usluge-naslov" title={siblings.length > 0 ? "Još snimanja dronom." : "Sve to radi isti tim."} />
+          <SectionHeading id="druge-usluge-naslov" title={parent && service.group === "video" ? "Još snimanja dronom." : "Sve to radi isti tim."} />
           <ul className="grid gap-4 md:grid-cols-3">
             {related.map((s) => (
                 <li key={s.slug} className="flex">

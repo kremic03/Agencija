@@ -6,6 +6,7 @@ const pages = [
   "/usluge",
   "/usluge/izrada-sajtova",
   "/usluge/izrada-web-shopa",
+  "/usluge/redizajn-sajta",
   "/usluge/snimanje-dronom",
   "/usluge/snimanje-nekretnina-dronom",
   "/usluge/snimanje-dronom-za-tv-emisije",

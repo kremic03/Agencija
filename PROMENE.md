@@ -3,6 +3,17 @@
 Šta je promenjeno na sajtu, kada i zašto. Najnovije je na vrhu.
 Tačne izmene u kodu: [istorija na GitHub-u](https://github.com/kremic03/Agencija/commits/main).
 
+## 25. decembar 2026: redizajn sajta, linkovi sa početne i dozvole za dron
+
+- **Nova stranica [Redizajn sajta](https://webdron.live/usluge/redizajn-sajta):** za firme koje već imaju sajt. Link ka njoj je na početnoj, na stranicama Izrada sajtova i Usluge i u footeru.
+- **Dozvole za dron:** na stranici [Snimanje dronom](https://webdron.live/usluge/snimanje-dronom) sada piše da je za snimanje potrebno odobrenje Ministarstva odbrane i da se zahtev podnosi 30 dana ranije. Izvor: [postupak Ministarstva odbrane](https://www.mod.gov.rs/multimedia/dodaci/postupak_za_snimanje_iz_vazduha_lat_1725354788.pdf).
+- **Početna:** ispod kartica usluga je red linkova ka web shopu, redizajnu, ceni i snimanju nekretnina, svadbi i gradilišta.
+
+| Stranica | Glavni naslov (H1) pre | Glavni naslov (H1) posle |
+|---|---|---|
+| Izrada sajtova | Izrada sajtova koji se brzo učitavaju i koje sami menjate. | Izrada sajtova u Beogradu koje sami menjate. |
+| Snimanje dronom | Snimanje dronom koje prodaje prostor, mesto i doživljaj. | Snimanje dronom u Beogradu i celoj Srbiji. |
+
 ## 25. decembar 2026: početna cena mobilnih aplikacija
 
 - **Mobilna aplikacija od 200 €:** na stranici usluge (paket „MVP”, pitanje o ceni, opis za Google) i na stranici [Cena izrade sajta](https://webdron.live/cena-izrade-sajta).
